@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fragment_home.xml: Beranda screen matching Stitch design #01 -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/android:colorBackground"
+    android:fillViewport="true"
+    tools:context=".HomeFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- TopAppBar: Avatar + Greeting + Bell -->
+        <LinearLayout
+            android:id="@+id/top_app_bar"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:background="?attr/android:colorBackground">
+
+            <!-- Avatar -->
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/iv_avatar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@mipmap/ic_launcher_round"
+                app:civ_border_width="1dp"
+                app:civ_border_color="@color/dark_border" />
+
+            <!-- Greeting -->
+            <TextView
+                android:id="@+id/tv_greeting"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/space_md"
+                android:text="@string/greeting"
+                android:textColor="@color/dark_primary_container"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- Notification Bell -->
+            <ImageButton
+                android:id="@+id/btn_notification"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_circle_border"
+                android:src="@android:drawable/ic_dialog_info"
+                android:tint="?attr/colorOnSurface"
+                android:contentDescription="Notifikasi" />
+        </LinearLayout>
+
+        <!-- Section: Nutrisi Hari Ini -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:paddingTop="@dimen/space_lg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nutrisi_hari_ini"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="@dimen/text_headline_sm"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- Circular Progress View (Kcal) -->
+            <com.hanif.calivo.view.CircularProgressView
+                android:id="@+id/circular_progress"
+                android:layout_width="220dp"
+                android:layout_height="220dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginBottom="@dimen/space_sm" />
+
+        </LinearLayout>
+
+        <!-- Macro Bento Grid: 3 columns -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:paddingBottom="@dimen/space_md"
+            android:gravity="center">
+
+            <!-- Protein Card -->
+            <LinearLayout
+                android:id="@+id/card_protein"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_protein"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_label_sm"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/tv_protein_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="0g"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_headline_sm"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/pb_protein"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="6dp"
+                    android:progressDrawable="@drawable/progress_protein"
+                    android:progress="0"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/tv_protein_target"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="dari 150g"
+                    android:textColor="@color/dark_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Karbo Card -->
+            <LinearLayout
+                android:id="@+id/card_karbo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_karbo"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_label_sm"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/tv_karbo_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="0g"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_headline_sm"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/pb_karbo"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="6dp"
+                    android:progressDrawable="@drawable/progress_karbo"
+                    android:progress="0"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/tv_karbo_target"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="dari 250g"
+                    android:textColor="@color/dark_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Lemak Card -->
+            <LinearLayout
+                android:id="@+id/card_lemak"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="@dimen/space_md">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_lemak"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="@dimen/text_label_sm"
+                    android:letterSpacing="0.05" />
+
+                <TextView
+                    android:id="@+id/tv_lemak_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="0g"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_headline_sm"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/pb_lemak"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="6dp"
+                    android:progressDrawable="@drawable/progress_lemak"
+                    android:progress="0"
+                    android:max="100" />
+
+                <TextView
+                    android:id="@+id/tv_lemak_target"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="dari 65g"
+                    android:textColor="@color/dark_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section: Makanan Hari Ini -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:paddingTop="@dimen/space_sm">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingBottom="@dimen/space_md">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/makanan_hari_ini"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="@dimen/text_headline_sm"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_lihat_semua"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lihat_semua"
+                    android:textColor="@color/dark_primary_container"
+                    android:textSize="@dimen/text_label_sm" />
+            </LinearLayout>
+
+            <!-- Empty state for no food logged -->
+            <TextView
+                android:id="@+id/tv_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/empty_log"
+                android:textColor="@color/dark_text_secondary"
+                android:textSize="@dimen/text_body_md"
+                android:gravity="center"
+                android:paddingTop="@dimen/space_xl"
+                android:paddingBottom="@dimen/space_xl"
+                android:visibility="gone" />
+
+            <!-- RecyclerView for today's meals -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_daily_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="80dp"
+                tools:listitem="@layout/item_daily_log" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
