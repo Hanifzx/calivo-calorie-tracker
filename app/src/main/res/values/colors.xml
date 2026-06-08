@@ -1,5 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ===================== DARK MODE TOKENS ===================== -->
+    <color name="dark_background">#121212</color>
+    <color name="dark_surface">#222222</color>
+    <color name="dark_surface_container">#1C2114</color>
+    <color name="dark_surface_container_high">#272C1D</color>
+    <color name="dark_surface_container_highest">#313728</color>
+    <color name="dark_surface_variant">#313728</color>
+    <color name="dark_border">#333333</color>
+    <color name="dark_divider">#2A2A2A</color>
+
+    <!-- Dark Primary / Text -->
+    <color name="dark_primary">#FFFFFF</color>
+    <color name="dark_on_background">#E0E5CF</color>
+    <color name="dark_on_surface">#E0E5CF</color>
+    <color name="dark_on_surface_variant">#C1CAAD</color>
+    <color name="dark_text_secondary">#A1A1AA</color>
+
+    <!-- Dark Accent (Lime) -->
+    <color name="dark_primary_container">#ADF800</color>
+    <color name="dark_primary_fixed">#ADF800</color>
+    <color name="dark_primary_fixed_dim">#97DA00</color>
+    <color name="dark_on_primary_container">#4B6F00</color>
+    <color name="dark_on_primary_fixed">#121F00</color>
+    <color name="dark_inverse_primary">#466800</color>
+    <color name="dark_custom_lime">#B2FF05</color>
+
+    <!-- Dark Macro Colors -->
+    <color name="dark_protein_color">#38BDF8</color>
+    <color name="dark_karbo_color">#E072FF</color>
+    <color name="dark_fat_color">#97DA00</color>
+
+    <!-- Dark Error -->
+    <color name="dark_error">#FFB4AB</color>
+
+    <!-- ===================== LIGHT MODE TOKENS ===================== -->
+    <color name="light_background">#FAFAF5</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_surface_container">#EEF2E6</color>
+    <color name="light_surface_container_high">#E8EDE0</color>
+    <color name="light_surface_variant">#DDE5CB</color>
+    <color name="light_border">#C4C8BB</color>
+    <color name="light_divider">#E0E5CF</color>
+
+    <!-- Light Primary / Text -->
+    <color name="light_primary">#1A1C18</color>
+    <color name="light_on_background">#1A1C18</color>
+    <color name="light_on_surface">#1A1C18</color>
+    <color name="light_on_surface_variant">#44483D</color>
+    <color name="light_text_secondary">#44483D</color>
+
+    <!-- Light Accent -->
+    <color name="light_primary_container">#ADF800</color>
+    <color name="light_primary_fixed">#ADF800</color>
+    <color name="light_primary_fixed_dim">#466800</color>
+    <color name="light_on_primary_container">#121F00</color>
+    <color name="light_on_primary_fixed">#FFFFFF</color>
+    <color name="light_inverse_primary">#ADF800</color>
+    <color name="light_custom_lime">#466800</color>
+
+    <!-- Light Macro Colors -->
+    <color name="light_protein_color">#0284C7</color>
+    <color name="light_karbo_color">#A855F7</color>
+    <color name="light_fat_color">#466800</color>
+
+    <!-- Light Error -->
+    <color name="light_error">#B3261E</color>
+
+    <!-- ===================== COMMON ===================== -->
+    <color name="transparent">#00000000</color>
 </resources>

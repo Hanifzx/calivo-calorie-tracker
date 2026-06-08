@@ -1,9 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Light Theme -->
     <style name="Base.Theme.Calivo" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/light_primary_container</item>
+        <item name="colorOnPrimary">@color/light_on_primary_container</item>
+        <item name="colorPrimaryContainer">@color/light_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/light_on_primary_container</item>
+        <item name="colorSecondary">@color/light_primary_container</item>
+        <item name="colorSurface">@color/light_surface</item>
+        <item name="colorSurfaceVariant">@color/light_surface_variant</item>
+        <item name="colorOnSurface">@color/light_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/light_on_surface_variant</item>
+        <item name="android:colorBackground">@color/light_background</item>
+        <item name="colorOnBackground">@color/light_on_background</item>
+        <item name="colorError">@color/light_error</item>
+        <!-- Status Bar -->
+        <item name="android:statusBarColor">@color/light_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- Navigation Bar -->
+        <item name="android:navigationBarColor">@color/light_surface</item>
     </style>
 
     <style name="Theme.Calivo" parent="Base.Theme.Calivo" />
+
+    <!-- AppBar / Toolbar style -->
+    <style name="Calivo.AppBar" parent="Widget.Material3.AppBarLayout">
+        <item name="android:background">@color/light_background</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- BottomNavigationView style -->
+    <style name="Calivo.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/light_surface</item>
+        <item name="itemIconTint">@color/nav_item_color_light</item>
+        <item name="itemTextColor">@color/nav_item_color_light</item>
+        <item name="elevation">0dp</item>
+    </style>
 </resources>
