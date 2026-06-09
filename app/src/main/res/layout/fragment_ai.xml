@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fragment_ai.xml: Analisis AI (static placeholder screen) -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="?attr/android:colorBackground">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center"
+        android:text="Analisis AI"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="@dimen/text_headline_sm"
+        android:textStyle="bold"
+        android:layout_gravity="top" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/space_xl">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✨"
+            android:textSize="48sp"
+            android:gravity="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="Calivo Premium"
+            android:textColor="@color/dark_primary_container"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:gravity="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="Fitur Analisis AI tersedia untuk pengguna Premium."
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_body_md"
+            android:gravity="center" />
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="Dapatkan Premium"
+            android:backgroundTint="@color/dark_primary_container"
+            android:textColor="@color/dark_on_primary_fixed"
+            android:textStyle="bold"
+            android:enabled="false"
+            android:background="@drawable/bg_button_primary" />
+    </LinearLayout>
+
+</LinearLayout>
