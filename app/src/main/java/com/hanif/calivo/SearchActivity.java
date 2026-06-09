@@ -1,17 +1,17 @@
 package com.hanif.calivo;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -41,7 +41,8 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
     private EditText etSearch;
     private RecyclerView rvResults;
     private ProgressBar progressLoading;
-    private LinearLayout layoutEmpty, layoutError;
+    private View layoutEmpty;
+    private View layoutError;
     private TextView tvEmptyMessage;
 
     private FoodSearchAdapter adapter;
@@ -55,6 +56,7 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
 
+        // ── Bind Views ────────────────────────────────────────────────────────
         etSearch = findViewById(R.id.et_search);
         rvResults = findViewById(R.id.rv_search_results);
         progressLoading = findViewById(R.id.progress_loading);
@@ -62,52 +64,49 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         layoutError = findViewById(R.id.layout_error);
         tvEmptyMessage = findViewById(R.id.tv_empty_message);
 
-        // Back button
+        // ── Back button ───────────────────────────────────────────────────────
         ImageButton btnBack = findViewById(R.id.btn_back);
         btnBack.setOnClickListener(v -> finish());
 
-        // Retry button
+        // ── Retry button ──────────────────────────────────────────────────────
         findViewById(R.id.btn_retry).setOnClickListener(v -> {
-            if (!lastQuery.isEmpty()) performSearch(lastQuery);
+            if (!lastQuery.isEmpty())
+                performSearch(lastQuery);
         });
 
-        // Setup RecyclerView
+        // ── RecyclerView ──────────────────────────────────────────────────────
         adapter = new FoodSearchAdapter(this, foodList, this);
         rvResults.setLayoutManager(new LinearLayoutManager(this));
         rvResults.setAdapter(adapter);
 
         apiService = ApiClient.getApiService();
 
-        // Search on typing (with debounce via TextWatcher)
-        etSearch.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override
-            public void afterTextChanged(Editable s) {
-                String query = s.toString().trim();
-                if (query.length() >= 2) {
-                    performSearch(query);
-                } else if (query.isEmpty()) {
-                    showEmptyState(getString(R.string.empty_search));
-                }
-            }
-        });
-
-        // Also trigger search on keyboard "search" action
         etSearch.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
                 String query = etSearch.getText().toString().trim();
-                if (!query.isEmpty()) performSearch(query);
+                if (!query.isEmpty()) {
+                    hideKeyboard();
+                    performSearch(query);
+                }
                 return true;
             }
             return false;
         });
+
+        showEmptyState(getString(R.string.empty_search));
+    }
+
+    /** Sembunyikan soft keyboard setelah user menekan enter. */
+    private void hideKeyboard() {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null)
+            imm.hideSoftInputFromWindow(etSearch.getWindowToken(), 0);
     }
 
     private void performSearch(String query) {
         lastQuery = query;
-        // Cancel previous call if running
-        if (currentCall != null) currentCall.cancel();
+        if (currentCall != null)
+            currentCall.cancel();
 
         showLoading();
 
@@ -115,9 +114,11 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         currentCall.enqueue(new Callback<FoodSearchResponse>() {
             @Override
             public void onResponse(Call<FoodSearchResponse> call, Response<FoodSearchResponse> response) {
-                if (call.isCanceled()) return;
+                if (call.isCanceled())
+                    return;
 
-                if (response.isSuccessful() && response.body() != null
+                if (response.isSuccessful()
+                        && response.body() != null
                         && response.body().getFoods() != null
                         && response.body().getFoods().getFood() != null) {
 
@@ -134,11 +135,14 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
 
             @Override
             public void onFailure(Call<FoodSearchResponse> call, Throwable t) {
-                if (call.isCanceled()) return;
+                if (call.isCanceled())
+                    return;
                 showError();
             }
         });
     }
+
+    // ── State Helpers ─────────────────────────────────────────────────────────
 
     private void showLoading() {
         progressLoading.setVisibility(View.VISIBLE);
@@ -172,9 +176,8 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         layoutError.setVisibility(View.VISIBLE);
     }
 
-    /**
-     * Called when user taps a food item → open DetailActivity with parsed data.
-     */
+    // ── Item click → DetailActivity ───────────────────────────────────────────
+
     @Override
     public void onItemClick(FoodItem item) {
         Intent intent = new Intent(this, DetailActivity.class);
@@ -190,6 +193,7 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (currentCall != null) currentCall.cancel();
+        if (currentCall != null)
+            currentCall.cancel();
     }
 }
