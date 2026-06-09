@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- fragment_ai.xml: Analisis AI (static placeholder screen) -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -38,7 +37,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
             android:text="Calivo Premium"
-            android:textColor="@color/dark_primary_container"
+            android:textColor="?attr/colorPrimary"
             android:textSize="22sp"
             android:textStyle="bold"
             android:gravity="center" />
@@ -57,8 +56,8 @@
             android:layout_height="48dp"
             android:layout_marginTop="@dimen/space_xl"
             android:text="Dapatkan Premium"
-            android:backgroundTint="@color/dark_primary_container"
-            android:textColor="@color/dark_on_primary_fixed"
+            android:backgroundTint="?attr/colorPrimary"
+            android:textColor="?attr/colorOnPrimary"
             android:textStyle="bold"
             android:enabled="false"
             android:background="@drawable/bg_button_primary" />
