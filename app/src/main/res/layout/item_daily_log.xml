@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- item_daily_log.xml: Row item for food log in HomeFragment & JournalFragment -->
+<!-- Row item for food log in HomeFragment & JournalFragment -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -51,7 +51,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="0"
-            android:textColor="@color/dark_primary_fixed_dim"
+            android:textColor="?attr/colorPrimary"
             android:textSize="@dimen/text_headline_sm"
             android:textStyle="bold" />
 
@@ -70,7 +70,7 @@
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:background="@drawable/bg_circle_border"
-        android:src="@android:drawable/ic_menu_delete"
+        android:src="@drawable/ic_delete"
         android:tint="?attr/colorOnSurfaceVariant"
         android:contentDescription="Hapus"
         android:padding="4dp" />
