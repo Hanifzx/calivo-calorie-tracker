@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- activity_detail.xml: Rincian Nutrisi matching Stitch screen #06 -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:fitsSystemWindows="true"
     android:background="?attr/android:colorBackground"
     tools:context=".DetailActivity">
 
-    <!-- Top App Bar: Back + Title -->
+    <!-- Top App Bar -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -24,7 +24,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:background="@drawable/bg_circle_border"
-            android:src="@android:drawable/ic_media_previous"
+            android:src="@drawable/ic_arrow_back"
             android:tint="?attr/colorOnSurface"
             android:contentDescription="Kembali"
             android:padding="8dp" />
@@ -68,7 +68,7 @@
                 android:textStyle="bold"
                 android:paddingBottom="@dimen/space_md" />
 
-            <!-- Input Card: Jumlah Sajian + Ukuran Saji -->
+            <!-- Input Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -101,9 +101,19 @@
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="18sp"
                         android:textStyle="bold" />
+
+                    <ImageButton
+                        android:id="@+id/btn_edit_serving"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_edit"
+                        android:tint="?attr/colorOnSurfaceVariant"
+                        android:contentDescription="Edit Porsi" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dark_border" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutline" />
 
                 <!-- Row: Ukuran Saji -->
                 <LinearLayout
@@ -270,7 +280,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dark_divider" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant" />
 
                 <!-- Energi -->
                 <LinearLayout
@@ -300,7 +310,7 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dark_divider" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant" />
 
                 <!-- Lemak Total -->
                 <LinearLayout
@@ -329,7 +339,7 @@
                         android:textSize="@dimen/text_body_md" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dark_divider" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant" />
 
                 <!-- Karbohidrat -->
                 <LinearLayout
@@ -358,7 +368,7 @@
                         android:textSize="@dimen/text_body_md" />
                 </LinearLayout>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/dark_divider" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant" />
 
                 <!-- Protein -->
                 <LinearLayout
@@ -408,10 +418,10 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:text="@string/btn_simpan"
-            android:textColor="@color/dark_on_primary_fixed"
+            android:textColor="?attr/colorOnPrimary"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:backgroundTint="@color/dark_primary_container"
+            android:backgroundTint="?attr/colorPrimary"
             android:background="@drawable/bg_button_primary"
             android:letterSpacing="0.05" />
     </LinearLayout>
