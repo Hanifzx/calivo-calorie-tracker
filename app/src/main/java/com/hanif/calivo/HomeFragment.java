@@ -1,5 +1,6 @@
 package com.hanif.calivo;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,11 +27,10 @@ import java.util.concurrent.Executors;
 
 public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteClickListener {
 
-    // Constants: Daily targets
-    private static final int TARGET_KCAL = 2000;
-    private static final int TARGET_PROTEIN = 150;
-    private static final int TARGET_CARBS = 250;
-    private static final int TARGET_FAT = 65;
+    private int targetKcal;
+    private int targetProtein;
+    private int targetKarbo;
+    private int targetLemak;
 
     private CircularProgressView circularProgress;
     private ProgressBar pbProtein, pbKarbo, pbLemak;
@@ -39,14 +39,14 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
     private TextView tvEmpty;
 
     private DailyLogAdapter adapter;
-    private List<DailyLog> logList = new ArrayList<>();
+    private final List<DailyLog> logList = new ArrayList<>();
     private DatabaseHelper dbHelper;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+            @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_home, container, false);
     }
 
@@ -56,7 +56,6 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
 
         dbHelper = DatabaseHelper.getInstance(requireContext());
 
-        // Bind views
         circularProgress = view.findViewById(R.id.circular_progress);
         pbProtein = view.findViewById(R.id.pb_protein);
         pbKarbo = view.findViewById(R.id.pb_karbo);
@@ -67,24 +66,33 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
         rvDailyLog = view.findViewById(R.id.rv_daily_log);
         tvEmpty = view.findViewById(R.id.tv_empty);
 
-        // Setup RecyclerView
         adapter = new DailyLogAdapter(requireContext(), logList, this);
         rvDailyLog.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvDailyLog.setAdapter(adapter);
-
-        // Initial load
-        loadTodayData();
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        // Refresh when returning from DetailActivity
+        Context ctx = requireContext();
+        targetKcal = NutritionCalculator.getTargetKcal(ctx);
+        targetProtein = NutritionCalculator.getTargetProtein(ctx);
+        targetKarbo = NutritionCalculator.getTargetKarbo(ctx);
+        targetLemak = NutritionCalculator.getTargetLemak(ctx);
+
+        if (targetKcal == NutritionCalculator.DEFAULT_TARGET_KCAL) {
+            NutritionCalculator.recalculateAndSave(ctx);
+            targetKcal = NutritionCalculator.getTargetKcal(ctx);
+            targetProtein = NutritionCalculator.getTargetProtein(ctx);
+            targetKarbo = NutritionCalculator.getTargetKarbo(ctx);
+            targetLemak = NutritionCalculator.getTargetLemak(ctx);
+        }
+
         loadTodayData();
     }
 
     /**
-     * Load today's data from SQLite on background thread.
+     * Load data
      */
     private void loadTodayData() {
         executor.execute(() -> {
@@ -103,35 +111,36 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
         });
     }
 
-    /**
-     * Update all progress indicators with today's totals.
-     */
     private void updateUI(double kcal, double protein, double carbs, double fat) {
-        // Circular progress: remaining kcal
-        double remaining = Math.max(0, TARGET_KCAL - kcal);
-        float kcalProgress = (float) (kcal / TARGET_KCAL);
+        if (targetKcal <= 0)
+            targetKcal = NutritionCalculator.DEFAULT_TARGET_KCAL;
+
+        double remaining = Math.max(0, targetKcal - kcal);
+        float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
         circularProgress.setProgress(kcalProgress);
         circularProgress.setCenterText(String.valueOf((int) remaining));
         circularProgress.setLabelText("Kcal Tersisa");
-        circularProgress.setSubLabelText("DARI " + TARGET_KCAL + " HARIAN");
+        circularProgress.setSubLabelText("DARI " + targetKcal + " HARIAN");
 
         // Protein
         tvProtein.setText((int) protein + "g");
-        pbProtein.setProgress((int) Math.min(100, (protein / TARGET_PROTEIN) * 100));
+        pbProtein.setProgress(targetProtein > 0
+                ? (int) Math.min(100, (protein / targetProtein) * 100)
+                : 0);
 
         // Karbo
         tvKarbo.setText((int) carbs + "g");
-        pbKarbo.setProgress((int) Math.min(100, (carbs / TARGET_CARBS) * 100));
+        pbKarbo.setProgress(targetKarbo > 0
+                ? (int) Math.min(100, (carbs / targetKarbo) * 100)
+                : 0);
 
         // Lemak
         tvLemak.setText((int) fat + "g");
-        pbLemak.setProgress((int) Math.min(100, (fat / TARGET_FAT) * 100));
+        pbLemak.setProgress(targetLemak > 0
+                ? (int) Math.min(100, (fat / targetLemak) * 100)
+                : 0);
     }
 
-    /**
-     * Called when delete button in RecyclerView is tapped.
-     * Runs DELETE on background thread, then refreshes UI.
-     */
     @Override
     public void onDeleteClick(DailyLog log, int position) {
         executor.execute(() -> {
@@ -139,7 +148,6 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
                     adapter.removeItem(position);
-                    // Reload summary to recalculate totals
                     loadTodayData();
                     Toast.makeText(requireContext(), "Makanan dihapus", Toast.LENGTH_SHORT).show();
                 });

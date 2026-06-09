@@ -1,5 +1,6 @@
 package com.hanif.calivo;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,10 +26,10 @@ import java.util.concurrent.Executors;
 
 public class JournalFragment extends Fragment implements DailyLogAdapter.OnDeleteClickListener {
 
-    private static final int TARGET_KCAL = 2000;
-    private static final int TARGET_PROTEIN = 150;
-    private static final int TARGET_CARBS = 250;
-    private static final int TARGET_FAT = 65;
+    private int targetKcal;
+    private int targetProtein;
+    private int targetKarbo;
+    private int targetLemak;
 
     private CircularProgressView circularProgress;
     private ProgressBar pbProtein, pbKarbo, pbLemak;
@@ -36,14 +37,14 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
     private RecyclerView rvJournal;
 
     private DailyLogAdapter adapter;
-    private List<DailyLog> logList = new ArrayList<>();
+    private final List<DailyLog> logList = new ArrayList<>();
     private DatabaseHelper dbHelper;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+            @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_journal, container, false);
     }
 
@@ -66,13 +67,17 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
         adapter = new DailyLogAdapter(requireContext(), logList, this);
         rvJournal.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvJournal.setAdapter(adapter);
-
-        loadData();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        Context ctx = requireContext();
+        targetKcal = NutritionCalculator.getTargetKcal(ctx);
+        targetProtein = NutritionCalculator.getTargetProtein(ctx);
+        targetKarbo = NutritionCalculator.getTargetKarbo(ctx);
+        targetLemak = NutritionCalculator.getTargetLemak(ctx);
+
         loadData();
     }
 
@@ -92,22 +97,35 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
     }
 
     private void updateSummary(double kcal, double protein, double carbs, double fat) {
-        float kcalProgress = (float) (kcal / TARGET_KCAL);
+        if (targetKcal <= 0)
+            targetKcal = NutritionCalculator.DEFAULT_TARGET_KCAL;
+
+        // Circular: kalori masuk hari ini vs target
+        float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
         circularProgress.setProgress(kcalProgress);
         circularProgress.setCenterText(String.valueOf((int) kcal));
         circularProgress.setLabelText("Kcal");
         circularProgress.setSubLabelText("");
 
-        tvProtein.setText((int) protein + "/" + TARGET_PROTEIN + "g");
-        pbProtein.setProgress((int) Math.min(100, (protein / TARGET_PROTEIN) * 100));
+        // Protein
+        tvProtein.setText((int) protein + "/" + targetProtein + "g");
+        pbProtein.setProgress(targetProtein > 0
+                ? (int) Math.min(100, (protein / targetProtein) * 100)
+                : 0);
 
-        tvKarbo.setText((int) carbs + "/" + TARGET_CARBS + "g");
-        pbKarbo.setProgress((int) Math.min(100, (carbs / TARGET_CARBS) * 100));
+        // Karbo
+        tvKarbo.setText((int) carbs + "/" + targetKarbo + "g");
+        pbKarbo.setProgress(targetKarbo > 0
+                ? (int) Math.min(100, (carbs / targetKarbo) * 100)
+                : 0);
 
-        tvLemak.setText((int) fat + "/" + TARGET_FAT + "g");
-        pbLemak.setProgress((int) Math.min(100, (fat / TARGET_FAT) * 100));
+        // Lemak
+        tvLemak.setText((int) fat + "/" + targetLemak + "g");
+        pbLemak.setProgress(targetLemak > 0
+                ? (int) Math.min(100, (fat / targetLemak) * 100)
+                : 0);
 
-        tvSummaryText.setText((int) kcal + " Kcal masuk hari ini dari target " + TARGET_KCAL + " Kcal");
+        tvSummaryText.setText((int) kcal + " Kcal masuk hari ini dari target " + targetKcal + " Kcal");
     }
 
     @Override
