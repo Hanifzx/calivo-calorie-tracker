@@ -210,11 +210,11 @@
                     android:gravity="center_vertical"
                     android:paddingBottom="@dimen/space_sm">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="⭐"
-                        android:textSize="20sp" />
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_premium"
+                        android:tint="?attr/colorPrimary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -235,6 +235,7 @@
                     android:paddingBottom="@dimen/space_md" />
 
                 <Button
+                    android:id="@+id/btn_get_premium"
                     android:layout_width="match_parent"
                     android:layout_height="44dp"
                     android:text="@string/btn_dapatkan_premium"
@@ -243,7 +244,7 @@
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:background="@drawable/bg_button_primary"
-                    android:enabled="false" />
+                     />
             </LinearLayout>
 
             <!-- Settings List -->
@@ -254,64 +255,47 @@
                 android:background="@drawable/bg_card"
                 android:orientation="vertical">
 
-                <TextView
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:gravity="center_vertical|start"
-                    android:paddingStart="@dimen/space_md"
-                    android:paddingEnd="@dimen/space_md"
-                    android:text="Preferensi Makanan"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="@dimen/text_body_md"
-                    android:drawableEnd="@drawable/ic_arrow_forward_ios"
-                    android:drawableTint="?attr/colorOnSurfaceVariant"
-                    android:background="?attr/selectableItemBackground" />
+                    android:background="?attr/selectableItemBackground">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Preferensi Makanan" android:textColor="?attr/colorOnSurface" android:textSize="@dimen/text_body_md" android:fontFamily="@font/inter_medium" />
+                    <ImageView android:id="@+id/ic_arrow_1" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_1" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
+                </RelativeLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutline" />
 
-                <TextView
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:gravity="center_vertical|start"
-                    android:paddingStart="@dimen/space_md"
-                    android:paddingEnd="@dimen/space_md"
-                    android:text="Notifikasi"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="@dimen/text_body_md"
-                    android:drawableEnd="@drawable/ic_arrow_forward_ios"
-                    android:drawableTint="?attr/colorOnSurfaceVariant"
-                    android:background="?attr/selectableItemBackground" />
+                    android:background="?attr/selectableItemBackground">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Notifikasi" android:textColor="?attr/colorOnSurface" android:textSize="@dimen/text_body_md" android:fontFamily="@font/inter_medium" />
+                    <ImageView android:id="@+id/ic_arrow_2" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_2" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
+                </RelativeLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutline" />
 
-                <TextView
+                <RelativeLayout
                     android:id="@+id/btn_settings"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:gravity="center_vertical|start"
-                    android:paddingStart="@dimen/space_md"
-                    android:paddingEnd="@dimen/space_md"
-                    android:text="Pengaturan"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="@dimen/text_body_md"
-                    android:drawableEnd="@drawable/ic_arrow_forward_ios"
-                    android:drawableTint="?attr/colorOnSurfaceVariant"
-                    android:background="?attr/selectableItemBackground" />
+                    android:background="?attr/selectableItemBackground">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Pengaturan" android:textColor="?attr/colorOnSurface" android:textSize="@dimen/text_body_md" android:fontFamily="@font/inter_medium" />
+                    <ImageView android:id="@+id/ic_arrow_3" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                </RelativeLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutline" />
 
-                <TextView
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:gravity="center_vertical|start"
-                    android:paddingStart="@dimen/space_md"
-                    android:paddingEnd="@dimen/space_md"
-                    android:text="Bantuan &amp; Dukungan"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="@dimen/text_body_md"
-                    android:drawableEnd="@drawable/ic_arrow_forward_ios"
-                    android:drawableTint="?attr/colorOnSurfaceVariant"
-                    android:background="?attr/selectableItemBackground" />
+                    android:background="?attr/selectableItemBackground">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Bantuan &amp; Dukungan" android:textColor="?attr/colorOnSurface" android:textSize="@dimen/text_body_md" android:fontFamily="@font/inter_medium" />
+                    <ImageView android:id="@+id/ic_arrow_4" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_4" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
+                </RelativeLayout>
             </LinearLayout>
 
         </LinearLayout>

@@ -29,9 +29,14 @@ public class ProfileFragment extends Fragment {
         tvTinggi = root.findViewById(R.id.tv_tinggi);
         tvBmi = root.findViewById(R.id.tv_bmi);
 
-        TextView btnSettings = root.findViewById(R.id.btn_settings);
+        View btnSettings = root.findViewById(R.id.btn_settings);
         if (btnSettings != null) {
             btnSettings.setOnClickListener(v -> startActivity(new Intent(requireActivity(), SettingsActivity.class)));
+        }
+
+        android.widget.Button btnGetPremium = root.findViewById(R.id.btn_get_premium);
+        if (btnGetPremium != null) {
+            btnGetPremium.setOnClickListener(v -> showPremiumPromoDialog());
         }
 
         return root;
@@ -70,5 +75,20 @@ public class ProfileFragment extends Fragment {
             tvTinggi.setText(NutritionCalculator.formatDecimal(tinggi) + " cm");
         if (tvBmi != null)
             tvBmi.setText(String.format("%.1f", bmi));
+    }
+
+    private void showPremiumPromoDialog() {
+        android.app.Dialog dialog = new android.app.Dialog(requireContext());
+        dialog.setContentView(R.layout.dialog_premium_promo);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dialog.getWindow().setLayout(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+        }
+        dialog.findViewById(R.id.btn_dismiss).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.btn_upgrade).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 }

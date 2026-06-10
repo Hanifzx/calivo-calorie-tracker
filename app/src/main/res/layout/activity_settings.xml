@@ -89,7 +89,7 @@
                         android:layout_marginStart="@dimen/space_md"
                         android:text="Nama"
                         android:textColor="?attr/colorOnSurface"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
 
                     <ImageView
                         android:id="@+id/ic_arrow_nama"
@@ -131,7 +131,7 @@
                         android:layout_marginStart="@dimen/space_md"
                         android:text="Email"
                         android:textColor="?attr/colorOnSurface"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
 
                     <ImageView
                         android:id="@+id/ic_arrow_email"
@@ -173,7 +173,7 @@
                         android:layout_marginStart="@dimen/space_md"
                         android:text="Tanggal Lahir"
                         android:textColor="?attr/colorOnSurface"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
 
                     <ImageView
                         android:id="@+id/ic_arrow_lahir"
@@ -227,7 +227,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Jenis Kelamin" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Jenis Kelamin" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_jk" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_jk" android:layout_marginEnd="8dp" android:text="Laki-laki" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
                 </RelativeLayout>
@@ -242,7 +242,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Berat Badan" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Berat Badan" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_bb" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_bb" android:layout_marginEnd="8dp" android:text="65 kg" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
                 </RelativeLayout>
@@ -257,7 +257,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tinggi Badan" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tinggi Badan" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_tb" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_tb" android:layout_marginEnd="8dp" android:text="170 cm" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
                 </RelativeLayout>
@@ -272,7 +272,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tingkat Aktivitas" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tingkat Aktivitas" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_aktivitas" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_aktivitas" android:layout_marginEnd="8dp" android:text="Cukup Aktif" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
                 </RelativeLayout>
@@ -287,7 +287,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tujuan" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tujuan" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_tujuan" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_tujuan" android:layout_marginEnd="8dp" android:text="Jaga Berat Badan" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
                 </RelativeLayout>
@@ -324,7 +324,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tema" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tema" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_tema" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_tema" android:layout_marginEnd="8dp" android:text="Gelap" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
                 </RelativeLayout>
@@ -339,9 +339,9 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Bahasa" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Bahasa" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_bahasa" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_bahasa" android:layout_marginEnd="8dp" android:text="Indonesia" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="14sp" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_bahasa" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
                 </RelativeLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant" />
@@ -354,8 +354,9 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Pusat Privasi" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Pusat Privasi" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_privasi" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_privasi" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
                 </RelativeLayout>
 
             </LinearLayout>
@@ -390,8 +391,9 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tentang Kami" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Tentang Kami" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_tentang" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_tentang" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
                 </RelativeLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorOutlineVariant" />
@@ -404,8 +406,9 @@
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
                     android:focusable="true">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Hubungi Dukungan" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentStart="true" android:layout_marginStart="@dimen/space_md" android:text="Hubungi Dukungan" android:textColor="?attr/colorOnSurface" android:textSize="14sp"  android:fontFamily="@font/inter_medium" />
                     <ImageView android:id="@+id/ic_arrow_dukungan" android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_alignParentEnd="true" android:layout_marginEnd="@dimen/space_md" android:src="@drawable/ic_arrow_forward_ios" android:tint="?attr/colorOnSurfaceVariant" />
+                    <ImageView android:layout_width="16dp" android:layout_height="16dp" android:layout_centerVertical="true" android:layout_toStartOf="@id/ic_arrow_dukungan" android:layout_marginEnd="8dp" android:src="@drawable/ic_premium" android:tint="?attr/colorPrimary" />
                 </RelativeLayout>
 
             </LinearLayout>
