@@ -78,7 +78,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_FAT, log.getFat());
         values.put(COL_TIMESTAMP, System.currentTimeMillis());
         long id = db.insert(TABLE_DAILY_LOG, null, values);
-        db.close();
         return id;
     }
 
@@ -112,7 +111,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             } while (cursor.moveToNext());
             cursor.close();
         }
-        db.close();
         return logs;
     }
 
@@ -133,7 +131,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             } while (cursor.moveToNext());
             cursor.close();
         }
-        db.close();
         return logs;
     }
 
@@ -143,7 +140,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public int deleteLog(int id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int rows = db.delete(TABLE_DAILY_LOG, COL_ID + " = ?", new String[]{String.valueOf(id)});
-        db.close();
         return rows;
     }
 
