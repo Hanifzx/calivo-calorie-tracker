@@ -11,8 +11,8 @@
     <item
         android:id="@+id/placeholder_catat"
         android:enabled="false"
-        android:icon="@drawable/ic_add"
-        android:title="@string/nav_log" />
+        android:icon="@android:color/transparent"
+        android:title="&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;"/>
     <item
         android:id="@+id/aiFragment"
         android:icon="@drawable/ic_ai"

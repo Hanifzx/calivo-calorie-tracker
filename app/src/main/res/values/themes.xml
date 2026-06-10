@@ -2,38 +2,50 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Light Theme -->
     <style name="Base.Theme.Calivo" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/light_primary_container</item>
-        <item name="colorOnPrimary">@color/light_on_primary_container</item>
-        <item name="colorPrimaryContainer">@color/light_primary_container</item>
-        <item name="colorOnPrimaryContainer">@color/light_on_primary_container</item>
-        <item name="colorSecondary">@color/light_primary_container</item>
-        <item name="colorSurface">@color/light_surface</item>
-        <item name="colorSurfaceVariant">@color/light_surface_variant</item>
-        <item name="colorOnSurface">@color/light_on_surface</item>
-        <item name="colorOnSurfaceVariant">@color/light_on_surface_variant</item>
-        <item name="android:colorBackground">@color/light_background</item>
-        <item name="colorOnBackground">@color/light_on_background</item>
-        <item name="colorError">@color/light_error</item>
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/on_brand_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary</item>
+        <item name="colorOnPrimaryContainer">@color/on_brand_primary</item>
+        <item name="colorSecondary">@color/brand_primary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:fontFamily">@font/inter</item>
         <!-- Status Bar -->
-        <item name="android:statusBarColor">@color/light_background</item>
+        <item name="android:statusBarColor">@color/background</item>
         <item name="android:windowLightStatusBar">true</item>
         <!-- Navigation Bar -->
-        <item name="android:navigationBarColor">@color/light_surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
     </style>
 
     <style name="Theme.Calivo" parent="Base.Theme.Calivo" />
 
     <!-- AppBar / Toolbar style -->
     <style name="Calivo.AppBar" parent="Widget.Material3.AppBarLayout">
-        <item name="android:background">@color/light_background</item>
+        <item name="android:background">@color/background</item>
         <item name="elevation">0dp</item>
     </style>
 
     <!-- BottomNavigationView style -->
     <style name="Calivo.BottomNav" parent="Widget.Material3.BottomNavigationView">
-        <item name="android:background">@color/light_surface</item>
-        <item name="itemIconTint">@color/nav_item_color_light</item>
-        <item name="itemTextColor">@color/nav_item_color_light</item>
+        <item name="android:background">@color/surface</item>
+        <item name="itemIconTint">@color/text_secondary</item>
+        <item name="itemTextColor">@color/text_secondary</item>
         <item name="elevation">0dp</item>
+    </style>
+
+    <!-- Disable BottomNav Pill -->
+    <style name="App.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <!-- Circular FAB -->
+    <style name="ShapeAppearanceOverlay.App.FAB" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

@@ -24,29 +24,43 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="72dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="?attr/colorSurface"
-        android:elevation="8dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="0dp"
         app:itemIconTint="@color/nav_item_color"
         app:itemTextColor="@color/nav_item_color"
         app:menu="@menu/bottom_nav_menu"
         app:labelVisibilityMode="labeled"
-        android:paddingTop="4dp" />
+        app:itemActiveIndicatorStyle="@style/App.BottomNav.ActiveIndicator" />
+
+    <!-- FAB border -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        app:layout_anchor="@id/bottom_nav"
+        app:layout_anchorGravity="top|center"
+        android:layout_marginTop="16dp"
+        app:cardBackgroundColor="?attr/colorSurface"
+        app:cardCornerRadius="34dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp" />
 
     <!-- FAB floats -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_add"
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="32dp"
+        app:layout_anchor="@id/bottom_nav"
+        app:layout_anchorGravity="top|center"
+        android:layout_marginTop="24dp"
         android:src="@drawable/ic_add"
         android:contentDescription="Catat Makanan"
         app:backgroundTint="?attr/colorPrimary"
         app:tint="?attr/colorOnPrimary"
         app:elevation="6dp"
         app:fabSize="normal"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.FAB"
         app:borderWidth="0dp" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
