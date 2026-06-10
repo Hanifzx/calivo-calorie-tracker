@@ -42,7 +42,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/space_md"
                 android:text="@string/greeting"
-                android:textColor="?attr/colorPrimary"
+                android:textColor="?attr/colorOnSurface"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 

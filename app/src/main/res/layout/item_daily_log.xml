@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Row item for food log in HomeFragment & JournalFragment -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -26,7 +25,7 @@
             android:text="Nama Makanan"
             android:textColor="?attr/colorOnSurface"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/inter_semibold" />
 
         <TextView
             android:id="@+id/tv_time"
