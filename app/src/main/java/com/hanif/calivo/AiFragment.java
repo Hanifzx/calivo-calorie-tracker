@@ -15,6 +15,26 @@ public class AiFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_ai, container, false);
+        View root = inflater.inflate(R.layout.fragment_ai, container, false);
+        android.widget.Button btnUpgrade = root.findViewById(R.id.btn_upgrade);
+        if (btnUpgrade != null) {
+            btnUpgrade.setOnClickListener(v -> showPremiumPromoDialog());
+        }
+        return root;
+    }
+
+    private void showPremiumPromoDialog() {
+        android.app.Dialog dialog = new android.app.Dialog(requireContext());
+        dialog.setContentView(R.layout.dialog_premium_promo);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dialog.getWindow().setLayout(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+        }
+        dialog.findViewById(R.id.btn_dismiss).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.btn_upgrade).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 }

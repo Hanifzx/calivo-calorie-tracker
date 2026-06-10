@@ -68,6 +68,11 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         ImageButton btnBack = findViewById(R.id.btn_back);
         btnBack.setOnClickListener(v -> finish());
 
+        android.widget.ImageView ivBarcode = findViewById(R.id.iv_barcode_scanner);
+        if (ivBarcode != null) {
+            ivBarcode.setOnClickListener(v -> showPremiumPromoDialog());
+        }
+
         // ── Retry button ──────────────────────────────────────────────────────
         findViewById(R.id.btn_retry).setOnClickListener(v -> {
             if (!lastQuery.isEmpty())
@@ -195,5 +200,20 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         super.onDestroy();
         if (currentCall != null)
             currentCall.cancel();
+    }
+
+    private void showPremiumPromoDialog() {
+        android.app.Dialog dialog = new android.app.Dialog(this);
+        dialog.setContentView(R.layout.dialog_premium_promo);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dialog.getWindow().setLayout(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+        }
+        dialog.findViewById(R.id.btn_dismiss).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.btn_upgrade).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 }

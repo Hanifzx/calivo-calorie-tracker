@@ -83,13 +83,13 @@
                 android:maxLines="1"
                 android:singleLine="true" />
 
-            <!-- Barcode icon (disabled) -->
+            <!-- Barcode icon -->
             <ImageView
+                android:id="@+id/iv_barcode_scanner"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_barcode_scanner"
                 android:tint="?attr/colorOnSurfaceVariant"
-                android:alpha="0.4"
                 android:layout_marginStart="8dp" />
 
         </LinearLayout>
