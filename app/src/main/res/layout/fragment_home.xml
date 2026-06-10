@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -110,7 +110,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/label_protein"
-                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_label_sm"
                     android:letterSpacing="0.05" />
 
@@ -160,7 +160,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/label_karbo"
-                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_label_sm"
                     android:letterSpacing="0.05" />
 
@@ -209,7 +209,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/label_lemak"
-                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textColor="?attr/colorOnSurface"
                     android:textSize="@dimen/text_label_sm"
                     android:letterSpacing="0.05" />
 
@@ -269,13 +269,7 @@
                     android:textSize="@dimen/text_headline_sm"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tv_lihat_semua"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/lihat_semua"
-                    android:textColor="?attr/colorPrimary"
-                    android:textSize="@dimen/text_label_sm" />
+
             </LinearLayout>
 
             <!-- Empty state -->
@@ -297,10 +291,23 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:nestedScrollingEnabled="false"
-                android:paddingBottom="80dp"
                 tools:listitem="@layout/item_daily_log" />
+
+            <!-- Lihat Semua -->
+            <TextView
+                android:id="@+id/tv_lihat_semua"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Lihat Semua"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingTop="12dp"
+                android:paddingBottom="80dp"
+                android:visibility="gone" />
 
         </LinearLayout>
 
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

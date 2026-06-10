@@ -37,6 +37,7 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
     private TextView tvProtein, tvKarbo, tvLemak;
     private RecyclerView rvDailyLog;
     private TextView tvEmpty;
+    private TextView tvLihatSemua;
 
     private DailyLogAdapter adapter;
     private final List<DailyLog> logList = new ArrayList<>();
@@ -65,10 +66,52 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
         tvLemak = view.findViewById(R.id.tv_lemak_value);
         rvDailyLog = view.findViewById(R.id.rv_daily_log);
         tvEmpty = view.findViewById(R.id.tv_empty);
+        tvLihatSemua = view.findViewById(R.id.tv_lihat_semua);
 
         adapter = new DailyLogAdapter(requireContext(), logList, this);
         rvDailyLog.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvDailyLog.setAdapter(adapter);
+        adapter.setOnItemClickListener(log -> showFoodDetailDialog(log));
+
+        android.widget.ImageButton btnNotification = view.findViewById(R.id.btn_notification);
+        if (btnNotification != null) {
+            btnNotification.setOnClickListener(v -> showPremiumPromoDialog());
+        }
+
+        if (tvLihatSemua != null) {
+            tvLihatSemua.setOnClickListener(v -> {
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).navigateToTab(1);
+                }
+            });
+        }
+    }
+
+    private void showFoodDetailDialog(com.hanif.calivo.model.DailyLog log) {
+        android.content.Intent intent = new android.content.Intent(requireContext(), DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_READ_ONLY, true);
+        intent.putExtra(SearchActivity.EXTRA_FOOD_NAME, log.getFoodName());
+        intent.putExtra(SearchActivity.EXTRA_SERVING, "Per 100");
+        intent.putExtra(SearchActivity.EXTRA_CALORIES, log.getCalories());
+        intent.putExtra(SearchActivity.EXTRA_PROTEIN, log.getProtein());
+        intent.putExtra(SearchActivity.EXTRA_CARBS, log.getCarbs());
+        intent.putExtra(SearchActivity.EXTRA_FAT, log.getFat());
+        startActivity(intent);
+    }
+
+    private void showPremiumPromoDialog() {
+        android.app.Dialog dialog = new android.app.Dialog(requireContext());
+        dialog.setContentView(R.layout.dialog_premium_promo);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dialog.getWindow().setLayout(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+        }
+        dialog.findViewById(R.id.btn_dismiss).setOnClickListener(v -> dialog.dismiss());
+        dialog.findViewById(R.id.btn_upgrade).setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
     }
 
     @Override
@@ -101,11 +144,18 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
 
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
+                    // Dashboard: tampilkan max 3 item terbaru
+                    List<DailyLog> displayList = logs.size() >= 3 ? logs.subList(0, 3) : logs;
                     logList.clear();
-                    logList.addAll(logs);
+                    logList.addAll(displayList);
                     adapter.notifyDataSetChanged();
                     updateUI(summary[0], summary[1], summary[2], summary[3]);
-                    tvEmpty.setVisibility(logList.isEmpty() ? View.VISIBLE : View.GONE);
+                    boolean isEmpty = logs.isEmpty();
+                    tvEmpty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+                    // Tampilkan "Lihat Semua" jika sudah ada 3 item atau lebih
+                    if (tvLihatSemua != null) {
+                        tvLihatSemua.setVisibility(logs.size() >= 3 ? View.VISIBLE : View.GONE);
+                    }
                 });
             }
         });

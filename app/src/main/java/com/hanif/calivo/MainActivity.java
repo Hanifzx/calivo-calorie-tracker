@@ -36,14 +36,14 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // ── 1. Wake-Up Server Render di background thread ─────────────────────
+        // 1. Wake-Up Server Render di background thread
         wakeUpRenderServer();
 
-        // ── 2. Setup Views ─────────────────────────────────────────────────────
+        // 2. Setup Views
         bottomNav = findViewById(R.id.bottom_nav);
         fab = findViewById(R.id.fab_add);
 
-        // ── 3. Setup Navigation Component ─────────────────────────────────────
+        // 3. Setup Navigation Component
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment);
         if (navHostFragment != null) {
@@ -51,25 +51,30 @@ public class MainActivity extends AppCompatActivity {
             NavigationUI.setupWithNavController(bottomNav, navController);
         }
 
-        // ── 4. FAB opens SearchActivity ────────────────────────────────────────
+        // 4. FAB opens SearchActivity
         fab.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, SearchActivity.class);
             startActivity(intent);
         });
 
-        // ── 5. Hide center placeholder nav item (spacing only) ─────────────────
+        // 5. Hide center placeholder nav item
         bottomNav.getMenu().findItem(R.id.placeholder_catat).setEnabled(false);
         bottomNav.getMenu().findItem(R.id.placeholder_catat).setVisible(false);
 
-        // ── 6. FAB selalu visible di semua destination utama ───────────────────
+        // 6. FAB selalu visible
         navController.addOnDestinationChangedListener(
                 (controller, destination, arguments) -> fab.setVisibility(View.VISIBLE));
     }
 
-    /**
-     * Mengirim GET request ke server Render secara background (fire-and-forget)
-     * agar server keluar dari mode sleep sebelum user membuka SearchActivity.
-     */
+    public void navigateToTab(int tabIndex) {
+        if (bottomNav == null)
+            return;
+        int[] menuIds = { R.id.homeFragment, R.id.journalFragment, R.id.aiFragment, R.id.profileFragment };
+        if (tabIndex >= 0 && tabIndex < menuIds.length) {
+            bottomNav.setSelectedItemId(menuIds[tabIndex]);
+        }
+    }
+
     private void wakeUpRenderServer() {
         Executors.newSingleThreadExecutor().execute(() -> {
             try {
