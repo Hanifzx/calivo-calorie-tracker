@@ -3,75 +3,86 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
-    android:paddingTop="14dp"
-    android:paddingBottom="14dp"
-    android:paddingStart="@dimen/space_xs"
-    android:paddingEnd="@dimen/space_xs"
-    android:background="?attr/selectableItemBackground">
+    android:orientation="vertical">
 
-    <!-- Left: Food name + time -->
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:paddingStart="@dimen/space_xs"
+        android:paddingEnd="@dimen/space_xs"
+        android:background="?attr/selectableItemBackground">
 
-        <TextView
-            android:id="@+id/tv_food_name"
+        <!-- Left: Food name + time -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_food_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nama Makanan"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp"
+                android:fontFamily="@font/inter_semibold" />
+
+            <TextView
+                android:id="@+id/tv_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="12:00 • 100 Kcal"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_label_sm" />
+        </LinearLayout>
+
+        <!-- Right: Calories -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Nama Makanan"
-            android:textColor="?attr/colorOnSurface"
-            android:textSize="14sp"
-            android:fontFamily="@font/inter_semibold" />
+            android:orientation="vertical"
+            android:gravity="end"
+            android:layout_marginEnd="@dimen/space_sm">
 
-        <TextView
-            android:id="@+id/tv_time"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="12:00 • 100 Kcal"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="@dimen/text_label_sm" />
+            <TextView
+                android:id="@+id/tv_calories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="@dimen/text_headline_sm"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kcal"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_label_sm"
+                android:textAllCaps="true" />
+        </LinearLayout>
+
+        <!-- Delete Button -->
+        <ImageButton
+            android:id="@+id/btn_delete"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@drawable/bg_circle_border"
+            android:src="@drawable/ic_delete"
+            android:tint="?attr/colorOnSurfaceVariant"
+            android:contentDescription="Hapus"
+            android:padding="4dp" />
+
     </LinearLayout>
 
-    <!-- Right: Calories -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="end"
-        android:layout_marginEnd="@dimen/space_sm">
-
-        <TextView
-            android:id="@+id/tv_calories"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0"
-            android:textColor="?attr/colorPrimary"
-            android:textSize="@dimen/text_headline_sm"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Kcal"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:textSize="@dimen/text_label_sm"
-            android:textAllCaps="true" />
-    </LinearLayout>
-
-    <!-- Delete Button -->
-    <ImageButton
-        android:id="@+id/btn_delete"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:background="@drawable/bg_circle_border"
-        android:src="@drawable/ic_delete"
-        android:tint="?attr/colorOnSurfaceVariant"
-        android:contentDescription="Hapus"
-        android:padding="4dp" />
-
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="?attr/colorOutlineVariant" />
 </LinearLayout>

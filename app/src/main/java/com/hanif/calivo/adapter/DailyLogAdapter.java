@@ -24,14 +24,23 @@ public class DailyLogAdapter extends RecyclerView.Adapter<DailyLogAdapter.ViewHo
         void onDeleteClick(DailyLog log, int position);
     }
 
+    public interface OnItemClickListener {
+        void onItemClick(DailyLog log);
+    }
+
     private List<DailyLog> logs;
     private final Context context;
     private final OnDeleteClickListener deleteListener;
+    private OnItemClickListener itemClickListener;
 
     public DailyLogAdapter(Context context, List<DailyLog> logs, OnDeleteClickListener deleteListener) {
         this.context = context;
         this.logs = logs;
         this.deleteListener = deleteListener;
+    }
+
+    public void setOnItemClickListener(OnItemClickListener listener) {
+        this.itemClickListener = listener;
     }
 
     @NonNull
@@ -46,12 +55,17 @@ public class DailyLogAdapter extends RecyclerView.Adapter<DailyLogAdapter.ViewHo
         DailyLog log = logs.get(position);
         holder.tvFoodName.setText(log.getFoodName());
 
-        // Format time from timestamp
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
         String time = sdf.format(new Date(log.getTimestamp()));
         holder.tvTime.setText(time + " • " + (int) log.getCalories() + " Kcal");
 
         holder.tvCalories.setText(String.valueOf((int) log.getCalories()));
+
+        holder.itemView.setOnClickListener(v -> {
+            if (itemClickListener != null) {
+                itemClickListener.onItemClick(log);
+            }
+        });
 
         holder.btnDelete.setOnClickListener(v -> {
             if (deleteListener != null) {

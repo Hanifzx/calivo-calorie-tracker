@@ -14,6 +14,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class DetailActivity extends AppCompatActivity {
+    public static final String EXTRA_READ_ONLY = "extra_read_only";
 
     private TextView tvFoodName, tvServingAmount, tvServingUnit;
     private TextView tvKarboDetail, tvFatDetail, tvProteinDetail;
@@ -46,6 +47,7 @@ public class DetailActivity extends AppCompatActivity {
         donutChart = findViewById(R.id.donut_chart);
 
         // Get data from Intent
+        boolean readOnly = getIntent().getBooleanExtra(EXTRA_READ_ONLY, false);
         String foodName = getIntent().getStringExtra(SearchActivity.EXTRA_FOOD_NAME);
         String serving = getIntent().getStringExtra(SearchActivity.EXTRA_SERVING);
         double calories = getIntent().getDoubleExtra(SearchActivity.EXTRA_CALORIES, 0);
@@ -89,21 +91,21 @@ public class DetailActivity extends AppCompatActivity {
         tvGiziProtein.setText(String.format("%.2fg", protein));
 
         // SIMPAN button
-        final double finalCalories = calories;
-        final double finalProtein = protein;
-        final double finalCarbs = carbs;
-        final double finalFat = fat;
-        final String finalFoodName = foodName;
-
-        findViewById(R.id.btn_simpan).setOnClickListener(v -> saveAndFinish(
-                finalFoodName, finalCalories, finalProtein, finalCarbs, finalFat));
+        android.view.View btnSimpan = findViewById(R.id.btn_simpan);
+        if (readOnly) {
+            btnSimpan.setVisibility(android.view.View.GONE);
+        } else {
+            final double finalCalories = calories;
+            final double finalProtein = protein;
+            final double finalCarbs = carbs;
+            final double finalFat = fat;
+            final String finalFoodName = foodName;
+            btnSimpan.setOnClickListener(v -> saveAndFinish(
+                    finalFoodName, finalCalories, finalProtein, finalCarbs, finalFat));
+        }
     }
 
-    /**
-     * Save food to SQLite on background thread, then close this Activity.
-     */
     private void saveAndFinish(String foodName, double calories, double protein, double carbs, double fat) {
-        // Disable button to prevent double-tap
         findViewById(R.id.btn_simpan).setEnabled(false);
 
         executor.execute(() -> {
@@ -111,7 +113,7 @@ public class DetailActivity extends AppCompatActivity {
             DatabaseHelper.getInstance(getApplicationContext()).insertLog(log);
 
             runOnUiThread(() -> {
-                finish(); // Return to MainActivity → HomeFragment will refresh on onResume
+                finish();
             });
         });
     }
