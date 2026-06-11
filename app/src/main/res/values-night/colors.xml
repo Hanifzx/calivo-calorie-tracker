@@ -5,7 +5,7 @@
     <color name="surface">#222222</color>
     <color name="surface_variant">#333333</color>
     <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#A1A1AA</color>
+    <color name="text_secondary">#E5E7EB</color>
     <color name="brand_primary">#ADF800</color>
     <color name="on_brand_primary">#121F00</color>
     <color name="text_on_premium_button">#111827</color>
@@ -13,7 +13,7 @@
     <!-- Macro Colors -->
     <color name="protein_color">#38BDF8</color>
     <color name="karbo_color">#E072FF</color>
-    <color name="fat_color">#97DA00</color>
+    <color name="fat_color">#FACC15</color>
     
     <!-- Error -->
     <color name="error">#FFB4AB</color>

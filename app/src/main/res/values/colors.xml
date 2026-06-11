@@ -16,9 +16,9 @@
     <color name="text_on_premium_button">#111827</color>
 
     <!-- Macro Colors -->
-    <color name="protein_color">#0284C7</color>
+    <color name="protein_color">#0098E3</color>
     <color name="karbo_color">#A855F7</color>
-    <color name="fat_color">#84CC16</color>
+    <color name="fat_color">#EAB308</color>
     
     <!-- Error -->
     <color name="error">#B3261E</color>
