@@ -8,6 +8,8 @@ import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.View;
 
+import com.hanif.calivo.R;
+
 /**
  * Custom donut / ring chart for the Detail screen.
  * Segments: Protein (lime), Carbs (blue), Fat (purple)
@@ -28,44 +30,44 @@ public class DonutChartView extends View {
     private String centerText = "0";
     private String centerLabel = "Kal";
 
-    private static final int PROTEIN_COLOR = 0xFFB2FF05;  // lime
-    private static final int CARBS_COLOR   = 0xFF38BDF8;  // blue
-    private static final int FAT_COLOR     = 0xFFE072FF;  // purple
-    private static final int HOLE_COLOR    = 0xFF222222;  // surface dark
+    private static final int PROTEIN_COLOR = 0xFFB2FF05;
+    private static final int CARBS_COLOR = 0xFF38BDF8;
+    private static final int FAT_COLOR = 0xFFE072FF;
+    private static final int HOLE_COLOR = 0xFF222222;
 
     private RectF arcRect = new RectF();
 
     public DonutChartView(Context context) {
         super(context);
-        init();
+        init(context);
     }
 
     public DonutChartView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        init();
+        init(context);
     }
 
     public DonutChartView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init();
+        init(context);
     }
 
-    private void init() {
-        proteinPaint = makePaint(PROTEIN_COLOR);
-        carbsPaint = makePaint(CARBS_COLOR);
-        fatPaint = makePaint(FAT_COLOR);
+    private void init(Context context) {
+        proteinPaint = makePaint(androidx.core.content.ContextCompat.getColor(context, R.color.protein_color));
+        carbsPaint = makePaint(androidx.core.content.ContextCompat.getColor(context, R.color.karbo_color));
+        fatPaint = makePaint(androidx.core.content.ContextCompat.getColor(context, R.color.fat_color));
 
         holePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        holePaint.setColor(HOLE_COLOR);
+        holePaint.setColor(androidx.core.content.ContextCompat.getColor(context, R.color.surface));
         holePaint.setStyle(Paint.Style.FILL);
 
         textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        textPaint.setColor(0xFFFFFFFF);
+        textPaint.setColor(androidx.core.content.ContextCompat.getColor(context, R.color.text_primary));
         textPaint.setTextAlign(Paint.Align.CENTER);
         textPaint.setFakeBoldText(true);
 
         labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        labelPaint.setColor(0xFFA1A1AA);
+        labelPaint.setColor(androidx.core.content.ContextCompat.getColor(context, R.color.text_secondary));
         labelPaint.setTextAlign(Paint.Align.CENTER);
     }
 
@@ -114,7 +116,7 @@ public class DonutChartView extends View {
         arcRect.set(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
 
         // Draw segments
-        float startAngle = 0f;  // Start from right (3 o'clock)
+        float startAngle = 0f;
         canvas.drawArc(arcRect, startAngle, proteinDeg, true, proteinPaint);
         startAngle += proteinDeg;
         canvas.drawArc(arcRect, startAngle, carbsDeg, true, carbsPaint);

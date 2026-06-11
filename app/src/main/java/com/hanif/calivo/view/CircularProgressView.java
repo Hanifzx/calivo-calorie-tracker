@@ -14,6 +14,7 @@ public class CircularProgressView extends View {
     private Paint progressPaint;
     private Paint textPaint;
     private Paint labelPaint;
+    private Paint subLabelPaint;
 
     private float progress = 0f;
     private String centerText = "0";
@@ -75,6 +76,12 @@ public class CircularProgressView extends View {
         labelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         labelPaint.setColor(labelColor);
         labelPaint.setTextAlign(Paint.Align.CENTER);
+        labelPaint.setFakeBoldText(true);
+
+        subLabelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        subLabelPaint.setColor(labelColor);
+        subLabelPaint.setTextAlign(Paint.Align.CENTER);
+        subLabelPaint.setFakeBoldText(false);
     }
 
     public void setProgress(float progress) {
@@ -134,9 +141,8 @@ public class CircularProgressView extends View {
 
         // Draw sub label
         float subLabelSize = size * 0.055f;
-        labelPaint.setTextSize(subLabelSize);
-        labelPaint.setColor(labelColor);
-        labelPaint.setAlpha(153);
-        canvas.drawText(subLabelText, cx, cy + labelSize * 1.3f + subLabelSize * 1.5f, labelPaint);
+        subLabelPaint.setTextSize(subLabelSize);
+        subLabelPaint.setColor(textColor);
+        canvas.drawText(subLabelText, cx, cy + labelSize * 1.3f + subLabelSize * 1.5f, subLabelPaint);
     }
 }
