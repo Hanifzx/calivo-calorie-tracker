@@ -124,11 +124,11 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
 
                 if (response.isSuccessful()
                         && response.body() != null
-                        && response.body().getFoods() != null
-                        && response.body().getFoods().getFood() != null) {
+                        && response.body().getFoods() != null) {
 
                     List<FoodItem> results = response.body().getFoods().getFood();
-                    if (results.isEmpty()) {
+
+                    if (results == null || results.isEmpty()) {
                         showEmptyState(getString(R.string.no_results));
                     } else {
                         showResults(results);
@@ -208,9 +208,8 @@ public class SearchActivity extends AppCompatActivity implements FoodSearchAdapt
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             dialog.getWindow().setLayout(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 
-                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-            );
+                    android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         dialog.findViewById(R.id.btn_dismiss).setOnClickListener(v -> dialog.dismiss());
         dialog.findViewById(R.id.btn_upgrade).setOnClickListener(v -> dialog.dismiss());
