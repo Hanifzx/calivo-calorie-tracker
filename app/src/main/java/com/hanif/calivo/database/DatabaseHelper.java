@@ -15,7 +15,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "calivo.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     // Table name
     public static final String TABLE_DAILY_LOG = "daily_log";
@@ -23,6 +23,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     // Columns
     public static final String COL_ID = "id";
     public static final String COL_FOOD_NAME = "food_name";
+    public static final String COL_SERVING_DESC = "serving_desc";
     public static final String COL_CALORIES = "calories";
     public static final String COL_PROTEIN = "protein";
     public static final String COL_CARBS = "carbs";
@@ -33,6 +34,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             "CREATE TABLE " + TABLE_DAILY_LOG + " ("
                     + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                     + COL_FOOD_NAME + " TEXT NOT NULL, "
+                    + COL_SERVING_DESC + " TEXT DEFAULT '1 porsi', "
                     + COL_CALORIES + " REAL NOT NULL, "
                     + COL_PROTEIN + " REAL NOT NULL, "
                     + COL_CARBS + " REAL NOT NULL, "
@@ -61,8 +63,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_DAILY_LOG);
-        onCreate(db);
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE " + TABLE_DAILY_LOG + " ADD COLUMN " + COL_SERVING_DESC + " TEXT DEFAULT '1 porsi'");
+        }
     }
 
     /**
@@ -72,6 +75,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(COL_FOOD_NAME, log.getFoodName());
+        values.put(COL_SERVING_DESC, log.getServingDesc() != null ? log.getServingDesc() : "1 porsi");
         values.put(COL_CALORIES, log.getCalories());
         values.put(COL_PROTEIN, log.getProtein());
         values.put(COL_CARBS, log.getCarbs());
@@ -163,6 +167,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         DailyLog log = new DailyLog();
         log.setId(cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)));
         log.setFoodName(cursor.getString(cursor.getColumnIndexOrThrow(COL_FOOD_NAME)));
+        int servingIndex = cursor.getColumnIndex(COL_SERVING_DESC);
+        if (servingIndex != -1) {
+            log.setServingDesc(cursor.getString(servingIndex));
+        } else {
+            log.setServingDesc("1 porsi");
+        }
         log.setCalories(cursor.getDouble(cursor.getColumnIndexOrThrow(COL_CALORIES)));
         log.setProtein(cursor.getDouble(cursor.getColumnIndexOrThrow(COL_PROTEIN)));
         log.setCarbs(cursor.getDouble(cursor.getColumnIndexOrThrow(COL_CARBS)));

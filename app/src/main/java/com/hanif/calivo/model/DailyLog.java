@@ -3,6 +3,7 @@ package com.hanif.calivo.model;
 public class DailyLog {
     private int id;
     private String foodName;
+    private String servingDesc;
     private double calories;
     private double protein;
     private double carbs;
@@ -11,8 +12,9 @@ public class DailyLog {
 
     public DailyLog() {}
 
-    public DailyLog(String foodName, double calories, double protein, double carbs, double fat) {
+    public DailyLog(String foodName, String servingDesc, double calories, double protein, double carbs, double fat) {
         this.foodName = foodName;
+        this.servingDesc = servingDesc;
         this.calories = calories;
         this.protein = protein;
         this.carbs = carbs;
@@ -23,6 +25,7 @@ public class DailyLog {
     // Getters
     public int getId() { return id; }
     public String getFoodName() { return foodName; }
+    public String getServingDesc() { return servingDesc; }
     public double getCalories() { return calories; }
     public double getProtein() { return protein; }
     public double getCarbs() { return carbs; }
@@ -32,6 +35,7 @@ public class DailyLog {
     // Setters
     public void setId(int id) { this.id = id; }
     public void setFoodName(String foodName) { this.foodName = foodName; }
+    public void setServingDesc(String servingDesc) { this.servingDesc = servingDesc; }
     public void setCalories(double calories) { this.calories = calories; }
     public void setProtein(double protein) { this.protein = protein; }
     public void setCarbs(double carbs) { this.carbs = carbs; }
