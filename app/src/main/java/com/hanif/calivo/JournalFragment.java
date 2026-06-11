@@ -75,7 +75,8 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
         android.content.Intent intent = new android.content.Intent(requireContext(), DetailActivity.class);
         intent.putExtra(DetailActivity.EXTRA_READ_ONLY, true);
         intent.putExtra(SearchActivity.EXTRA_FOOD_NAME, log.getFoodName());
-        intent.putExtra(SearchActivity.EXTRA_SERVING, "Per 100");
+        String serving = log.getServingDesc() != null ? log.getServingDesc() : "1 porsi";
+        intent.putExtra(SearchActivity.EXTRA_SERVING, serving);
         intent.putExtra(SearchActivity.EXTRA_CALORIES, log.getCalories());
         intent.putExtra(SearchActivity.EXTRA_PROTEIN, log.getProtein());
         intent.putExtra(SearchActivity.EXTRA_CARBS, log.getCarbs());

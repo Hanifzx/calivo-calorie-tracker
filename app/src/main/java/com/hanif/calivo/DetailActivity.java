@@ -1,8 +1,15 @@
 package com.hanif.calivo;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.content.Context;
+import android.view.inputmethod.InputMethodManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,14 +19,24 @@ import com.hanif.calivo.view.DonutChartView;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class DetailActivity extends AppCompatActivity {
     public static final String EXTRA_READ_ONLY = "extra_read_only";
 
-    private TextView tvFoodName, tvServingAmount, tvServingUnit;
+    private EditText etServingAmount;
+    private TextView tvServingUnit;
     private TextView tvKarboDetail, tvFatDetail, tvProteinDetail;
     private TextView tvGiziPorsi, tvGiziEnergi, tvGiziLemak, tvGiziKarbo, tvGiziProtein;
     private DonutChartView donutChart;
+
+    private double baseAmount = 1.0;
+    private double baseCalories = 0;
+    private double baseProtein = 0;
+    private double baseCarbs = 0;
+    private double baseFat = 0;
+    private String servingUnit = "";
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
@@ -28,13 +45,11 @@ public class DetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail);
 
-        // Back button
         ImageButton btnBack = findViewById(R.id.btn_back);
         btnBack.setOnClickListener(v -> finish());
 
-        // Bind views
-        tvFoodName = findViewById(R.id.tv_food_name_detail);
-        tvServingAmount = findViewById(R.id.tv_serving_amount);
+        TextView tvFoodName = findViewById(R.id.tv_food_name_detail);
+        etServingAmount = findViewById(R.id.et_serving_amount);
         tvServingUnit = findViewById(R.id.tv_serving_unit);
         tvKarboDetail = findViewById(R.id.tv_karbo_detail);
         tvFatDetail = findViewById(R.id.tv_fat_detail);
@@ -46,75 +61,157 @@ public class DetailActivity extends AppCompatActivity {
         tvGiziProtein = findViewById(R.id.tv_gizi_protein);
         donutChart = findViewById(R.id.donut_chart);
 
-        // Get data from Intent
+        LinearLayout rowServingAmount = findViewById(R.id.row_serving_amount);
+        ImageView btnEditServing = findViewById(R.id.btn_edit_serving);
+
+        android.view.View.OnClickListener editServingListener = v -> {
+            etServingAmount.requestFocus();
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(etServingAmount, InputMethodManager.SHOW_IMPLICIT);
+            }
+            if (etServingAmount.getText() != null) {
+                etServingAmount.setSelection(etServingAmount.getText().length());
+            }
+        };
+
         boolean readOnly = getIntent().getBooleanExtra(EXTRA_READ_ONLY, false);
         String foodName = getIntent().getStringExtra(SearchActivity.EXTRA_FOOD_NAME);
         String serving = getIntent().getStringExtra(SearchActivity.EXTRA_SERVING);
-        double calories = getIntent().getDoubleExtra(SearchActivity.EXTRA_CALORIES, 0);
-        double protein = getIntent().getDoubleExtra(SearchActivity.EXTRA_PROTEIN, 0);
-        double carbs = getIntent().getDoubleExtra(SearchActivity.EXTRA_CARBS, 0);
-        double fat = getIntent().getDoubleExtra(SearchActivity.EXTRA_FAT, 0);
+        baseCalories = getIntent().getDoubleExtra(SearchActivity.EXTRA_CALORIES, 0);
+        baseProtein = getIntent().getDoubleExtra(SearchActivity.EXTRA_PROTEIN, 0);
+        baseCarbs = getIntent().getDoubleExtra(SearchActivity.EXTRA_CARBS, 0);
+        baseFat = getIntent().getDoubleExtra(SearchActivity.EXTRA_FAT, 0);
 
-        // Populate UI
         tvFoodName.setText(foodName);
 
-        // Parse serving string: "Per 100g" → show "100" as amount, "gram (g)" as unit
-        String servingAmount = "100";
-        String servingUnit = "gram (g)";
-        if (serving != null && serving.contains("Per ")) {
-            String raw = serving.replace("Per ", "").trim();
-            // Try to split number from unit
-            String[] parts = raw.split("(?<=\\d)(?=\\D)");
-            if (parts.length >= 2) {
-                servingAmount = parts[0];
-                servingUnit = parts[1];
-            } else {
-                servingAmount = raw;
-            }
+        android.view.View btnSimpan = findViewById(R.id.btn_simpan);
+        if (readOnly) {
+            btnSimpan.setVisibility(android.view.View.GONE);
+            etServingAmount.setEnabled(false);
+            etServingAmount.setFocusable(false);
+            btnEditServing.setVisibility(android.view.View.GONE);
+            rowServingAmount.setClickable(false);
+        } else {
+            rowServingAmount.setOnClickListener(editServingListener);
+            btnEditServing.setOnClickListener(editServingListener);
         }
-        tvServingAmount.setText(servingAmount);
+
+        parseServing(serving);
+        etServingAmount.setText(formatAmount(baseAmount));
         tvServingUnit.setText(servingUnit);
 
-        // Donut chart
-        donutChart.setMacros(protein, carbs, fat, calories);
+        refreshNutritionUI(baseCalories, baseProtein, baseCarbs, baseFat);
 
-        // Macro legend
+        etServingAmount.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                double current = parseInputAmount(s.toString());
+                if (current <= 0 || baseAmount <= 0)
+                    return;
+                double multiplier = current / baseAmount;
+                refreshNutritionUI(
+                        baseCalories * multiplier,
+                        baseProtein * multiplier,
+                        baseCarbs * multiplier,
+                        baseFat * multiplier);
+                tvGiziPorsi.setText(s.toString().trim() + " " + servingUnit);
+            }
+        });
+
+        if (!readOnly) {
+            final String finalFoodName = foodName;
+            btnSimpan.setOnClickListener(v -> {
+                double current = parseInputAmount(etServingAmount.getText().toString());
+                double multiplier = (current > 0 && baseAmount > 0) ? current / baseAmount : 1.0;
+                String finalServingDesc = etServingAmount.getText().toString().trim() + " " + servingUnit;
+                saveAndFinish(
+                        finalFoodName,
+                        finalServingDesc,
+                        baseCalories * multiplier,
+                        baseProtein * multiplier,
+                        baseCarbs * multiplier,
+                        baseFat * multiplier);
+            });
+        }
+    }
+
+    private void parseServing(String serving) {
+        if (serving == null || serving.isEmpty())
+            return;
+
+        String raw = serving.startsWith("Per ") ? serving.substring(4).trim() : serving.trim();
+
+        Pattern p = Pattern.compile("^([\\d./]+)\\s*(.*)$");
+        Matcher m = p.matcher(raw);
+        if (m.find()) {
+            baseAmount = evaluateFraction(m.group(1));
+            servingUnit = m.group(2).trim();
+        } else {
+            servingUnit = raw;
+        }
+    }
+
+    private double evaluateFraction(String raw) {
+        try {
+            if (raw.contains("/")) {
+                String[] parts = raw.split("/");
+                return Double.parseDouble(parts[0]) / Double.parseDouble(parts[1]);
+            }
+            return Double.parseDouble(raw);
+        } catch (NumberFormatException e) {
+            return 1.0;
+        }
+    }
+
+    private double parseInputAmount(String text) {
+        try {
+            return Double.parseDouble(text.trim().replace(",", "."));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private String formatAmount(double val) {
+        if (val == Math.floor(val) && !Double.isInfinite(val)) {
+            return String.valueOf((int) val);
+        }
+        return String.format("%.2f", val).replaceAll("0+$", "").replaceAll("\\.$", "");
+    }
+
+    private void refreshNutritionUI(double cal, double protein, double carbs, double fat) {
+        donutChart.setMacros(protein, carbs, fat, cal);
+
         tvKarboDetail.setText(String.format("Karbo: %.1fg", carbs));
         tvFatDetail.setText(String.format("Lemak: %.1fg", fat));
         tvProteinDetail.setText(String.format("Protein: %.1fg", protein));
 
-        // Nutrition table
-        tvGiziPorsi.setText(serving != null ? serving.replace("Per ", "") + " gram (g)" : "100 gram (g)");
-        tvGiziEnergi.setText((int) calories + " kkal");
+        String currentInput = etServingAmount.getText() != null
+                ? etServingAmount.getText().toString().trim()
+                : formatAmount(baseAmount);
+        tvGiziPorsi.setText(currentInput + " " + servingUnit);
+        tvGiziEnergi.setText((int) cal + " kkal");
         tvGiziLemak.setText(String.format("%.2fg", fat));
         tvGiziKarbo.setText(String.format("%.2fg", carbs));
         tvGiziProtein.setText(String.format("%.2fg", protein));
-
-        // SIMPAN button
-        android.view.View btnSimpan = findViewById(R.id.btn_simpan);
-        if (readOnly) {
-            btnSimpan.setVisibility(android.view.View.GONE);
-        } else {
-            final double finalCalories = calories;
-            final double finalProtein = protein;
-            final double finalCarbs = carbs;
-            final double finalFat = fat;
-            final String finalFoodName = foodName;
-            btnSimpan.setOnClickListener(v -> saveAndFinish(
-                    finalFoodName, finalCalories, finalProtein, finalCarbs, finalFat));
-        }
     }
 
-    private void saveAndFinish(String foodName, double calories, double protein, double carbs, double fat) {
+    private void saveAndFinish(String foodName, String servingDesc, double calories, double protein, double carbs,
+            double fat) {
         findViewById(R.id.btn_simpan).setEnabled(false);
 
         executor.execute(() -> {
-            DailyLog log = new DailyLog(foodName, calories, protein, carbs, fat);
+            DailyLog log = new DailyLog(foodName, servingDesc, calories, protein, carbs, fat);
             DatabaseHelper.getInstance(getApplicationContext()).insertLog(log);
-
-            runOnUiThread(() -> {
-                finish();
-            });
+            runOnUiThread(this::finish);
         });
     }
 
