@@ -33,7 +33,7 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
 
     private CircularProgressView circularProgress;
     private ProgressBar pbProtein, pbKarbo, pbLemak;
-    private TextView tvProtein, tvKarbo, tvLemak, tvSummaryText;
+    private TextView tvProtein, tvKarbo, tvLemak, tvSummaryText, tvEmpty;
     private RecyclerView rvJournal;
 
     private DailyLogAdapter adapter;
@@ -62,11 +62,25 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
         tvKarbo = view.findViewById(R.id.tv_journal_karbo);
         tvLemak = view.findViewById(R.id.tv_journal_lemak);
         tvSummaryText = view.findViewById(R.id.tv_journal_summary_text);
+        tvEmpty = view.findViewById(R.id.tv_empty);
         rvJournal = view.findViewById(R.id.rv_journal_log);
 
         adapter = new DailyLogAdapter(requireContext(), logList, this);
         rvJournal.setLayoutManager(new LinearLayoutManager(requireContext()));
         rvJournal.setAdapter(adapter);
+        adapter.setOnItemClickListener(log -> showFoodDetailDialog(log));
+    }
+
+    private void showFoodDetailDialog(com.hanif.calivo.model.DailyLog log) {
+        android.content.Intent intent = new android.content.Intent(requireContext(), DetailActivity.class);
+        intent.putExtra(DetailActivity.EXTRA_READ_ONLY, true);
+        intent.putExtra(SearchActivity.EXTRA_FOOD_NAME, log.getFoodName());
+        intent.putExtra(SearchActivity.EXTRA_SERVING, "Per 100");
+        intent.putExtra(SearchActivity.EXTRA_CALORIES, log.getCalories());
+        intent.putExtra(SearchActivity.EXTRA_PROTEIN, log.getProtein());
+        intent.putExtra(SearchActivity.EXTRA_CARBS, log.getCarbs());
+        intent.putExtra(SearchActivity.EXTRA_FAT, log.getFat());
+        startActivity(intent);
     }
 
     @Override
@@ -83,12 +97,19 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
 
     private void loadData() {
         executor.execute(() -> {
-            List<DailyLog> logs = dbHelper.getTodayLogs();
+            List<DailyLog> logs = dbHelper.getTodayLogs();  
             double[] summary = dbHelper.getTodaySummary();
             if (getActivity() != null) {
                 getActivity().runOnUiThread(() -> {
                     logList.clear();
                     logList.addAll(logs);
+                    if (logList.isEmpty()) {
+                        tvEmpty.setVisibility(View.VISIBLE);
+                        rvJournal.setVisibility(View.GONE);
+                    } else {
+                        tvEmpty.setVisibility(View.GONE);
+                        rvJournal.setVisibility(View.VISIBLE);
+                    }
                     adapter.notifyDataSetChanged();
                     updateSummary(summary[0], summary[1], summary[2], summary[3]);
                 });
@@ -100,7 +121,6 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
         if (targetKcal <= 0)
             targetKcal = NutritionCalculator.DEFAULT_TARGET_KCAL;
 
-        // Circular: kalori masuk hari ini vs target
         float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
         circularProgress.setProgress(kcalProgress);
         circularProgress.setCenterText(String.valueOf((int) kcal));

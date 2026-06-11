@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- fragment_journal.xml: Jurnal Harian matching Stitch screen #03 -->
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -43,7 +42,7 @@
                 android:textStyle="bold"
                 android:paddingBottom="@dimen/space_md" />
 
-            <!-- Summary Card with small circular progress + macro bars -->
+            <!-- Summary Card -->
             <LinearLayout
                 android:id="@+id/card_summary"
                 android:layout_width="match_parent"
@@ -95,7 +94,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
                                     android:text="Protein"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textColor="?attr/colorOnSurface"
                                     android:textSize="@dimen/text_label_sm" />
 
                                 <TextView
@@ -135,7 +134,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
                                     android:text="Karbo"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textColor="?attr/colorOnSurface"
                                     android:textSize="@dimen/text_label_sm" />
 
                                 <TextView
@@ -174,7 +173,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
                                     android:text="Lemak"
-                                    android:textColor="?attr/colorOnSurfaceVariant"
+                                    android:textColor="?attr/colorOnSurface"
                                     android:textSize="@dimen/text_label_sm" />
 
                                 <TextView
@@ -200,7 +199,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Sub-label at bottom of card -->
+                <!-- Sub-label -->
                 <TextView
                     android:id="@+id/tv_journal_summary_text"
                     android:layout_width="match_parent"
@@ -212,7 +211,7 @@
                     android:gravity="center" />
             </LinearLayout>
 
-            <!-- Body Data 2x2 Grid -->
+            <!-- Body Data -->
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -341,6 +340,19 @@
                 android:textStyle="bold"
                 android:paddingBottom="@dimen/space_sm" />
 
+            <!-- Empty state -->
+            <TextView
+                android:id="@+id/tv_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/empty_log"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="@dimen/text_body_md"
+                android:gravity="center"
+                android:paddingTop="@dimen/space_xl"
+                android:paddingBottom="@dimen/space_xl"
+                android:visibility="gone" />
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv_journal_log"
                 android:layout_width="match_parent"
@@ -350,4 +362,4 @@
 
         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
