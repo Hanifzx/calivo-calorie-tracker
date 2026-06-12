@@ -11,11 +11,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.util.Locale;
+
 public class ProfileFragment extends Fragment {
 
     // ── Views ─────────────────────────────────────────────────────────────────
     private TextView tvNama, tvEmail;
-    private TextView tvBerat, tvTinggi, tvBmi;
+    private TextView tvBerat, tvTinggi, tvBmi, tvBmiStatus;
 
     @Nullable
     @Override
@@ -28,6 +30,7 @@ public class ProfileFragment extends Fragment {
         tvBerat = root.findViewById(R.id.tv_berat);
         tvTinggi = root.findViewById(R.id.tv_tinggi);
         tvBmi = root.findViewById(R.id.tv_bmi);
+        tvBmiStatus = root.findViewById(R.id.tv_bmi_status);
 
         View btnSettings = root.findViewById(R.id.btn_settings);
         if (btnSettings != null) {
@@ -70,11 +73,20 @@ public class ProfileFragment extends Fragment {
         if (tvEmail != null)
             tvEmail.setText(email);
         if (tvBerat != null)
-            tvBerat.setText(NutritionCalculator.formatDecimal(berat) + " kg");
+            tvBerat.setText(berat <= 0f ? "–" : NutritionCalculator.formatDecimal(berat) + " kg");
         if (tvTinggi != null)
-            tvTinggi.setText(NutritionCalculator.formatDecimal(tinggi) + " cm");
+            tvTinggi.setText(tinggi <= 0f ? "–" : NutritionCalculator.formatDecimal(tinggi) + " cm");
         if (tvBmi != null)
-            tvBmi.setText(String.format("%.1f", bmi));
+            tvBmi.setText(bmi <= 0f ? "–" : String.format(Locale.getDefault(), "%.1f", bmi));
+
+        if (tvBmiStatus != null) {
+            if (bmi <= 0f) {
+                tvBmiStatus.setVisibility(View.GONE);
+            } else {
+                tvBmiStatus.setVisibility(View.VISIBLE);
+                tvBmiStatus.setText(NutritionCalculator.getBmiCategory(bmi));
+            }
+        }
     }
 
     private void showPremiumPromoDialog() {
