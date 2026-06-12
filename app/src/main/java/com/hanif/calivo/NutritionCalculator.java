@@ -37,20 +37,20 @@ public class NutritionCalculator {
     public static final String KEY_TDEE = "calc_tdee";
 
     // ── Default values ─────────────────
-    public static final float DEFAULT_BERAT = 65f;
-    public static final float DEFAULT_TINGGI = 170f;
-    public static final int DEFAULT_USIA = 20;
-    public static final int DEFAULT_AKTIVITAS = 2; // Sedang (index 2)
-    public static final int DEFAULT_TUJUAN = 0; // Jaga Berat Badan
-    public static final int DEFAULT_KELAMIN = 0; // Laki-laki
+    public static final float DEFAULT_BERAT = 0f;
+    public static final float DEFAULT_TINGGI = 0f;
+    public static final int DEFAULT_USIA = 0;
+    public static final int DEFAULT_AKTIVITAS = -1;
+    public static final int DEFAULT_TUJUAN = -1;
+    public static final int DEFAULT_KELAMIN = -1;
 
-    // Default targets (jika belum pernah dihitung)
-    public static final int DEFAULT_TARGET_KCAL = 2000;
-    public static final int DEFAULT_TARGET_PROTEIN = 150;
-    public static final int DEFAULT_TARGET_KARBO = 200;
-    public static final int DEFAULT_TARGET_LEMAK = 67;
+    // Default targets
+    public static final int DEFAULT_TARGET_KCAL = 0;
+    public static final int DEFAULT_TARGET_PROTEIN = 0;
+    public static final int DEFAULT_TARGET_KARBO = 0;
+    public static final int DEFAULT_TARGET_LEMAK = 0;
 
-    // ── Activity Multiplier ───────────────────────────────────────────────────
+    // Activity Multiplier
     private static final float[] ACTIVITY_MULTIPLIER = {
             1.2f, // 0 - Jarang gerak (Kantoran)
             1.375f, // 1 - Ringan (1-3x seminggu)
@@ -65,6 +65,14 @@ public class NutritionCalculator {
             "Sedang (3-5x seminggu)",
             "Berat (6-7x seminggu)",
             "Sangat Berat (Fisik)"
+    };
+
+    public static final String[] AKTIVITAS_SHORT_OPTIONS = {
+            "Jarang",
+            "Ringan",
+            "Sedang",
+            "Berat",
+            "Sangat Berat"
     };
 
     public static final String[] TUJUAN_OPTIONS = {
@@ -113,7 +121,6 @@ public class NutritionCalculator {
         int targetKarbo = (int) ((targetKcal * 0.40) / 4.0);
         int targetLemak = (int) ((targetKcal * 0.30) / 9.0);
 
-        // Simpan hasil
         prefs.edit()
                 .putFloat(KEY_BMI, bmi)
                 .putInt(KEY_BMR, bmr)
@@ -125,8 +132,7 @@ public class NutritionCalculator {
                 .apply();
     }
 
-    // ── Individual Calculators ────────────────────────────────────────────────
-
+    // Individual Calculators
     public static int hitungUsia(String tanggalLahirStr) {
         if (tanggalLahirStr == null || tanggalLahirStr.isEmpty())
             return DEFAULT_USIA;
@@ -155,8 +161,22 @@ public class NutritionCalculator {
         return beratKg / (tinggiM * tinggiM);
     }
 
+    public static String getBmiCategory(float bmi) {
+        if (bmi <= 0f)
+            return "";
+        if (bmi <= 18.49f)
+            return "BB Kurang";
+        if (bmi <= 24.9f)
+            return "BB Normal";
+        if (bmi <= 27f)
+            return "BB Berlebih";
+        return "Obesitas";
+    }
+
     // BMR
     public static int hitungBmr(float beratKg, float tinggiCm, int usia, int kelamin) {
+        if (beratKg <= 0 || tinggiCm <= 0 || usia <= 0 || kelamin == -1)
+            return 0;
 
         double bmrBase = (10.0 * beratKg) + (6.25 * tinggiCm) - (5.0 * usia);
         if (kelamin == 0) {
@@ -170,9 +190,8 @@ public class NutritionCalculator {
 
     /** TDEE = BMR × Activity Multiplier */
     public static int hitungTdee(int bmr, int aktivitasIndex) {
-        if (aktivitasIndex < 0 || aktivitasIndex >= ACTIVITY_MULTIPLIER.length) {
-            aktivitasIndex = DEFAULT_AKTIVITAS;
-        }
+        if (bmr == 0 || aktivitasIndex < 0 || aktivitasIndex >= ACTIVITY_MULTIPLIER.length)
+            return 0;
         return (int) (bmr * ACTIVITY_MULTIPLIER[aktivitasIndex]);
     }
 
@@ -181,17 +200,20 @@ public class NutritionCalculator {
      * 0=Jaga: TDEE, 1=Kurangi: TDEE-400, 2=Tambah: TDEE+400
      */
     public static int hitungTargetKalori(int tdee, int tujuanIndex) {
+        if (tdee == 0 || tujuanIndex == -1)
+            return 0;
+
         switch (tujuanIndex) {
             case 1:
-                return Math.max(1200, tdee - 400); // Kurangi (floor 1200 kcal)
+                return Math.max(1200, tdee - 400);
             case 2:
-                return tdee + 400; // Tambah
+                return tdee + 400;
             default:
-                return tdee; // Jaga
+                return tdee;
         }
     }
 
-    // ── Getters ───────────────────────────────
+    // Getters
 
     public static int getTargetKcal(Context context) {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -238,7 +260,6 @@ public class NutritionCalculator {
                 .getString(KEY_EMAIL, "-");
     }
 
-    /** hilangkan desimal jika .0 */
     public static String formatDecimal(float value) {
         if (value == (int) value)
             return String.valueOf((int) value);
