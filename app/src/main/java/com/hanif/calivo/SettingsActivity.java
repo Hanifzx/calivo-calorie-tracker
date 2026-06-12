@@ -36,7 +36,6 @@ public class SettingsActivity extends AppCompatActivity {
         if (btnBack != null)
             btnBack.setOnClickListener(v -> finish());
 
-        // Bind value TextViews
         tvNilaiNama = findSecondaryText(R.id.layout_nama);
         tvNilaiEmail = findSecondaryText(R.id.layout_email);
         tvNilaiTglLahir = findSecondaryText(R.id.layout_tanggal_lahir);
@@ -50,6 +49,7 @@ public class SettingsActivity extends AppCompatActivity {
         refreshAllDisplayValues();
 
         // ── 1. PROFIL PENGGUNA ────────────────────────────────────────────────
+        // Nama
         setupTextInput(R.id.layout_nama, "Ubah Nama", "Nama pengguna",
                 prefs.getString(NutritionCalculator.KEY_NAMA, ""),
                 value -> {
@@ -58,6 +58,7 @@ public class SettingsActivity extends AppCompatActivity {
                         tvNilaiNama.setText(value);
                 });
 
+        // Email
         setupTextInput(R.id.layout_email, "Ubah Email", "Alamat email",
                 prefs.getString(NutritionCalculator.KEY_EMAIL, ""),
                 value -> {
@@ -74,6 +75,8 @@ public class SettingsActivity extends AppCompatActivity {
         setupRow(R.id.layout_jenis_kelamin, () -> showSingleChoice("Jenis Kelamin", NutritionCalculator.KELAMIN_OPTIONS,
                 prefs.getInt(NutritionCalculator.KEY_JENIS_KELAMIN, NutritionCalculator.DEFAULT_KELAMIN),
                 idx -> {
+                    if (idx < 0)
+                        return;
                     prefs.edit().putInt(NutritionCalculator.KEY_JENIS_KELAMIN, idx).apply();
                     if (tvNilaiKelamin != null)
                         tvNilaiKelamin.setText(NutritionCalculator.KELAMIN_OPTIONS[idx]);
@@ -121,9 +124,11 @@ public class SettingsActivity extends AppCompatActivity {
                 () -> showSingleChoice("Tingkat Aktivitas", NutritionCalculator.AKTIVITAS_OPTIONS,
                         prefs.getInt(NutritionCalculator.KEY_AKTIVITAS, NutritionCalculator.DEFAULT_AKTIVITAS),
                         idx -> {
+                            if (idx < 0)
+                                return;
                             prefs.edit().putInt(NutritionCalculator.KEY_AKTIVITAS, idx).apply();
                             if (tvNilaiAktivitas != null)
-                                tvNilaiAktivitas.setText(NutritionCalculator.AKTIVITAS_OPTIONS[idx]);
+                                tvNilaiAktivitas.setText(NutritionCalculator.AKTIVITAS_SHORT_OPTIONS[idx]);
                             recalculate();
                         }));
 
@@ -131,6 +136,8 @@ public class SettingsActivity extends AppCompatActivity {
         setupRow(R.id.layout_tujuan, () -> showSingleChoice("Tujuan", NutritionCalculator.TUJUAN_OPTIONS,
                 prefs.getInt(NutritionCalculator.KEY_TUJUAN, NutritionCalculator.DEFAULT_TUJUAN),
                 idx -> {
+                    if (idx < 0)
+                        return;
                     prefs.edit().putInt(NutritionCalculator.KEY_TUJUAN, idx).apply();
                     if (tvNilaiTujuan != null)
                         tvNilaiTujuan.setText(NutritionCalculator.TUJUAN_OPTIONS[idx]);
@@ -166,12 +173,12 @@ public class SettingsActivity extends AppCompatActivity {
 
         setText(tvNilaiNama, nama);
         setText(tvNilaiEmail, email);
-        setText(tvNilaiTglLahir, tgl);
-        setText(tvNilaiKelamin, NutritionCalculator.KELAMIN_OPTIONS[kelamin]);
-        setText(tvNilaiBB, NutritionCalculator.formatDecimal(bb) + " kg");
-        setText(tvNilaiTB, NutritionCalculator.formatDecimal(tb) + " cm");
-        setText(tvNilaiAktivitas, NutritionCalculator.AKTIVITAS_OPTIONS[aktivitas]);
-        setText(tvNilaiTujuan, NutritionCalculator.TUJUAN_OPTIONS[tujuan]);
+        setText(tvNilaiTglLahir, tgl.isEmpty() ? "–" : tgl);
+        setText(tvNilaiKelamin, kelamin == -1 ? "–" : NutritionCalculator.KELAMIN_OPTIONS[kelamin]);
+        setText(tvNilaiBB, bb <= 0f ? "–" : NutritionCalculator.formatDecimal(bb) + " kg");
+        setText(tvNilaiTB, tb <= 0f ? "–" : NutritionCalculator.formatDecimal(tb) + " cm");
+        setText(tvNilaiAktivitas, aktivitas == -1 ? "–" : NutritionCalculator.AKTIVITAS_SHORT_OPTIONS[aktivitas]);
+        setText(tvNilaiTujuan, tujuan == -1 ? "–" : NutritionCalculator.TUJUAN_OPTIONS[tujuan]);
         setText(tvNilaiTema, NutritionCalculator.TEMA_OPTIONS[tema]);
     }
 

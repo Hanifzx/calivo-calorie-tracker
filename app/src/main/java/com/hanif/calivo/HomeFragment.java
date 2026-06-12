@@ -35,6 +35,7 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
     private CircularProgressView circularProgress;
     private ProgressBar pbProtein, pbKarbo, pbLemak;
     private TextView tvProtein, tvKarbo, tvLemak;
+    private TextView tvProteinTarget, tvKarboTarget, tvLemakTarget;
     private RecyclerView rvDailyLog;
     private TextView tvEmpty;
     private TextView tvLihatSemua;
@@ -64,6 +65,9 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
         tvProtein = view.findViewById(R.id.tv_protein_value);
         tvKarbo = view.findViewById(R.id.tv_karbo_value);
         tvLemak = view.findViewById(R.id.tv_lemak_value);
+        tvProteinTarget = view.findViewById(R.id.tv_protein_target);
+        tvKarboTarget = view.findViewById(R.id.tv_karbo_target);
+        tvLemakTarget = view.findViewById(R.id.tv_lemak_target);
         rvDailyLog = view.findViewById(R.id.rv_daily_log);
         tvEmpty = view.findViewById(R.id.tv_empty);
         tvLihatSemua = view.findViewById(R.id.tv_lihat_semua);
@@ -160,30 +164,37 @@ public class HomeFragment extends Fragment implements DailyLogAdapter.OnDeleteCl
     }
 
     private void updateUI(double kcal, double protein, double carbs, double fat) {
-        if (targetKcal <= 0)
-            targetKcal = NutritionCalculator.DEFAULT_TARGET_KCAL;
-
-        double remaining = Math.max(0, targetKcal - kcal);
-        float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
-        circularProgress.setProgress(kcalProgress);
-        circularProgress.setCenterText(String.valueOf((int) remaining));
-        circularProgress.setLabelText("Kcal Tersisa");
-        circularProgress.setSubLabelText("DARI " + targetKcal + " HARIAN");
+        if (targetKcal <= 0) {
+            circularProgress.setProgress(0f);
+            circularProgress.setCenterText("–");
+            circularProgress.setLabelText("Kcal Tersisa");
+            circularProgress.setSubLabelText("DARI – HARIAN");
+        } else {
+            double remaining = Math.max(0, targetKcal - kcal);
+            float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
+            circularProgress.setProgress(kcalProgress);
+            circularProgress.setCenterText(String.valueOf((int) remaining));
+            circularProgress.setLabelText("Kcal Tersisa");
+            circularProgress.setSubLabelText("DARI " + targetKcal + " HARIAN");
+        }
 
         // Protein
         tvProtein.setText((int) protein + "g");
+        tvProteinTarget.setText(targetProtein > 0 ? "dari " + targetProtein + "g" : "dari –");
         pbProtein.setProgress(targetProtein > 0
                 ? (int) Math.min(100, (protein / targetProtein) * 100)
                 : 0);
 
         // Karbo
         tvKarbo.setText((int) carbs + "g");
+        tvKarboTarget.setText(targetKarbo > 0 ? "dari " + targetKarbo + "g" : "dari –");
         pbKarbo.setProgress(targetKarbo > 0
                 ? (int) Math.min(100, (carbs / targetKarbo) * 100)
                 : 0);
 
         // Lemak
         tvLemak.setText((int) fat + "g");
+        tvLemakTarget.setText(targetLemak > 0 ? "dari " + targetLemak + "g" : "dari –");
         pbLemak.setProgress(targetLemak > 0
                 ? (int) Math.min(100, (fat / targetLemak) * 100)
                 : 0);
