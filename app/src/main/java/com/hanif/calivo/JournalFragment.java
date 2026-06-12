@@ -34,6 +34,7 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
     private CircularProgressView circularProgress;
     private ProgressBar pbProtein, pbKarbo, pbLemak;
     private TextView tvProtein, tvKarbo, tvLemak, tvSummaryText, tvEmpty;
+    private TextView tvBerat, tvTinggi, tvBmi, tvBmr, tvBmiStatus;
     private RecyclerView rvJournal;
 
     private DailyLogAdapter adapter;
@@ -63,6 +64,11 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
         tvLemak = view.findViewById(R.id.tv_journal_lemak);
         tvSummaryText = view.findViewById(R.id.tv_journal_summary_text);
         tvEmpty = view.findViewById(R.id.tv_empty);
+        tvBerat = view.findViewById(R.id.tv_journal_berat);
+        tvTinggi = view.findViewById(R.id.tv_journal_tinggi);
+        tvBmi = view.findViewById(R.id.tv_journal_bmi);
+        tvBmiStatus = view.findViewById(R.id.tv_journal_bmi_status);
+        tvBmr = view.findViewById(R.id.tv_journal_bmr);
         rvJournal = view.findViewById(R.id.rv_journal_log);
 
         adapter = new DailyLogAdapter(requireContext(), logList, this);
@@ -93,6 +99,31 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
         targetKarbo = NutritionCalculator.getTargetKarbo(ctx);
         targetLemak = NutritionCalculator.getTargetLemak(ctx);
 
+        float berat = NutritionCalculator.getBerat(ctx);
+        float tinggi = NutritionCalculator.getTinggi(ctx);
+        float bmi = NutritionCalculator.getBmi(ctx);
+        if (bmi <= 0f) {
+            bmi = NutritionCalculator.hitungBmi(berat, tinggi);
+        }
+        android.content.SharedPreferences prefs = ctx.getSharedPreferences(NutritionCalculator.PREFS_NAME, Context.MODE_PRIVATE);
+        String tglLahir = prefs.getString(NutritionCalculator.KEY_TANGGAL_LAHIR, "");
+        int usia = NutritionCalculator.hitungUsia(tglLahir);
+        int kelamin = prefs.getInt(NutritionCalculator.KEY_JENIS_KELAMIN, NutritionCalculator.DEFAULT_KELAMIN);
+        int bmr = NutritionCalculator.hitungBmr(berat, tinggi, usia, kelamin);
+
+        if (tvBerat != null) tvBerat.setText(berat <= 0f ? "–" : NutritionCalculator.formatDecimal(berat) + " kg");
+        if (tvTinggi != null) tvTinggi.setText(tinggi <= 0f ? "–" : NutritionCalculator.formatDecimal(tinggi) + " cm");
+        if (tvBmi != null) tvBmi.setText(bmi <= 0f ? "–" : String.format(java.util.Locale.getDefault(), "%.1f", bmi));
+        if (tvBmiStatus != null) {
+            if (bmi <= 0f) {
+                tvBmiStatus.setVisibility(View.GONE);
+            } else {
+                tvBmiStatus.setVisibility(View.VISIBLE);
+                tvBmiStatus.setText(NutritionCalculator.getBmiCategory(bmi));
+            }
+        }
+        if (tvBmr != null) tvBmr.setText(bmr <= 0 ? "–" : String.format(java.util.Locale.getDefault(), "%,d", bmr) + " Kcal");
+
         loadData();
     }
 
@@ -119,34 +150,49 @@ public class JournalFragment extends Fragment implements DailyLogAdapter.OnDelet
     }
 
     private void updateSummary(double kcal, double protein, double carbs, double fat) {
-        if (targetKcal <= 0)
-            targetKcal = NutritionCalculator.DEFAULT_TARGET_KCAL;
+        if (targetKcal <= 0) {
+            circularProgress.setProgress(0f);
+            circularProgress.setCenterText(String.valueOf((int) kcal));
+            circularProgress.setLabelText("Kcal");
+            circularProgress.setSubLabelText("");
 
-        float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
-        circularProgress.setProgress(kcalProgress);
-        circularProgress.setCenterText(String.valueOf((int) kcal));
-        circularProgress.setLabelText("Kcal");
-        circularProgress.setSubLabelText("");
+            tvProtein.setText((int) protein + "/–");
+            pbProtein.setProgress(0);
 
-        // Protein
-        tvProtein.setText((int) protein + "/" + targetProtein + "g");
-        pbProtein.setProgress(targetProtein > 0
-                ? (int) Math.min(100, (protein / targetProtein) * 100)
-                : 0);
+            tvKarbo.setText((int) carbs + "/–");
+            pbKarbo.setProgress(0);
 
-        // Karbo
-        tvKarbo.setText((int) carbs + "/" + targetKarbo + "g");
-        pbKarbo.setProgress(targetKarbo > 0
-                ? (int) Math.min(100, (carbs / targetKarbo) * 100)
-                : 0);
+            tvLemak.setText((int) fat + "/–");
+            pbLemak.setProgress(0);
 
-        // Lemak
-        tvLemak.setText((int) fat + "/" + targetLemak + "g");
-        pbLemak.setProgress(targetLemak > 0
-                ? (int) Math.min(100, (fat / targetLemak) * 100)
-                : 0);
+            tvSummaryText.setText((int) kcal + " Kcal masuk hari ini dari target – Kcal");
+        } else {
+            float kcalProgress = (float) Math.min(1.0, kcal / targetKcal);
+            circularProgress.setProgress(kcalProgress);
+            circularProgress.setCenterText(String.valueOf((int) kcal));
+            circularProgress.setLabelText("Kcal");
+            circularProgress.setSubLabelText("");
 
-        tvSummaryText.setText((int) kcal + " Kcal masuk hari ini dari target " + targetKcal + " Kcal");
+            // Protein
+            tvProtein.setText((int) protein + "/" + targetProtein + "g");
+            pbProtein.setProgress(targetProtein > 0
+                    ? (int) Math.min(100, (protein / targetProtein) * 100)
+                    : 0);
+
+            // Karbo
+            tvKarbo.setText((int) carbs + "/" + targetKarbo + "g");
+            pbKarbo.setProgress(targetKarbo > 0
+                    ? (int) Math.min(100, (carbs / targetKarbo) * 100)
+                    : 0);
+
+            // Lemak
+            tvLemak.setText((int) fat + "/" + targetLemak + "g");
+            pbLemak.setProgress(targetLemak > 0
+                    ? (int) Math.min(100, (fat / targetLemak) * 100)
+                    : 0);
+
+            tvSummaryText.setText((int) kcal + " Kcal masuk hari ini dari target " + targetKcal + " Kcal");
+        }
     }
 
     @Override
