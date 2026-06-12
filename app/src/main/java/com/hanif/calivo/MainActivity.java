@@ -33,17 +33,21 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        android.content.SharedPreferences prefs = getSharedPreferences(NutritionCalculator.PREFS_NAME,
+                android.content.Context.MODE_PRIVATE);
+        int tema = prefs.getInt(NutritionCalculator.KEY_TEMA, 1);
+        int nightMode = (tema == 1) ? androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+                : androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO;
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(nightMode);
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // 1. Wake-Up Server Render di background thread
         wakeUpRenderServer();
 
-        // 2. Setup Views
         bottomNav = findViewById(R.id.bottom_nav);
         fab = findViewById(R.id.fab_add);
 
-        // 3. Setup Navigation Component
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment);
         if (navHostFragment != null) {
@@ -51,17 +55,14 @@ public class MainActivity extends AppCompatActivity {
             NavigationUI.setupWithNavController(bottomNav, navController);
         }
 
-        // 4. FAB opens SearchActivity
         fab.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, SearchActivity.class);
             startActivity(intent);
         });
 
-        // 5. Hide center placeholder nav item
         bottomNav.getMenu().findItem(R.id.placeholder_catat).setEnabled(false);
         bottomNav.getMenu().findItem(R.id.placeholder_catat).setVisible(false);
 
-        // 6. FAB selalu visible
         navController.addOnDestinationChangedListener(
                 (controller, destination, arguments) -> fab.setVisibility(View.VISIBLE));
     }
