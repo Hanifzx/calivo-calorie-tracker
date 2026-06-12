@@ -26,13 +26,12 @@
             android:background="?attr/android:colorBackground">
 
             <!-- Avatar -->
-            <de.hdodenhof.circleimageview.CircleImageView
+            <ImageView
                 android:id="@+id/iv_avatar"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:src="@mipmap/ic_launcher_round"
-                app:civ_border_width="1dp"
-                app:civ_border_color="?attr/colorOutline" />
+                android:src="@drawable/ic_account_circle"
+                android:tint="?attr/colorPrimary" />
 
             <!-- Greeting -->
             <TextView
