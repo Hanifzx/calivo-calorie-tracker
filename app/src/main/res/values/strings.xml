@@ -1,3 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Calivo</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_journal">Jurnal</string>
+    <string name="nav_log">Catat</string>
+    <string name="nav_ai">Analisis AI</string>
+    <string name="nav_profile">Profil</string>
+
+    <string name="title_home">Beranda</string>
+    <string name="title_journal">Jurnal Harian</string>
+    <string name="title_profile">Profil</string>
+    <string name="title_search">Catat Makanan</string>
+    <string name="title_detail">Rincian Nutrisi</string>
+
+    <string name="greeting">Halo, Hanif!</string>
+    <string name="nutrisi_hari_ini">Nutrisi Hari Ini</string>
+    <string name="makanan_hari_ini">Makanan Hari Ini</string>
+    <string name="lihat_semua">Lihat semua</string>
+    <string name="kcal_tersisa">Kcal Tersisa</string>
+    <string name="dari_harian">DARI 2000 HARIAN</string>
+
+    <string name="label_protein">PROTEIN</string>
+    <string name="label_karbo">KARBO</string>
+    <string name="label_lemak">LEMAK</string>
+    <string name="label_kcal">Kcal</string>
+    <string name="label_kalori">kalori</string>
+
+    <string name="search_hint">Cari nama makanan...</string>
+    <string name="btn_simpan">SIMPAN</string>
+    <string name="btn_refresh">Coba Lagi</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_save">Simpan</string>
+    <string name="error_dialog_title">Koneksi Gagal</string>
+
+    <string name="error_no_connection">Tidak ada koneksi internet.\nPastikan kamu terhubung ke internet.</string>
+    <string name="error_loading">Gagal memuat data.</string>
+    <string name="empty_search">Mulai ketik untuk mencari makanan</string>
+    <string name="no_results">Makanan tidak ditemukan</string>
+    <string name="empty_log">Belum ada makanan yang dicatat hari ini.\nTekan + untuk menambahkan.</string>
+
+    <string name="jumlah_sajian">Jumlah Sajian</string>
+    <string name="ukuran_saji">Ukuran Saji</string>
+    <string name="informasi_gizi">Informasi Gizi</string>
+    <string name="porsi_ukuran">Porsi Ukuran</string>
+    <string name="energi">Energi</string>
+    <string name="lemak_total">Lemak Total</string>
+    <string name="karbohidrat">Karbohidrat</string>
+    <string name="protein">Protein</string>
+
+    <!-- Profile hardcoded -->
+    <string name="user_name">Niefzxz</string>
+    <string name="user_email">muh.hanief.1974@gmail.com</string>
+    <string name="user_weight">65</string>
+    <string name="user_height">170</string>
+    <string name="user_bmi">22.5</string>
+    <string name="label_berat">Berat</string>
+    <string name="label_tinggi">Tinggi</string>
+    <string name="label_bmi">BMI</string>
+
+    <!-- Profile edit dialogs -->
+    <string name="dialog_edit_berat_title">Ubah Berat Badan</string>
+    <string name="dialog_edit_berat_hint">Berat (kg)</string>
+    <string name="dialog_edit_tinggi_title">Ubah Tinggi Badan</string>
+    <string name="dialog_edit_tinggi_hint">Tinggi (cm)</string>
+    <string name="dialog_edit_nama_title">Ubah Nama</string>
+    <string name="dialog_edit_nama_hint">Nama pengguna</string>
+
+    <!-- Theme -->
+    <string name="theme_pref_key">pref_theme_dark</string>
+
+    <string name="calivo_premium">Calivo Premium</string>
+    <string name="premium_desc">Akses rekomendasi AI &amp; analisis makro mendalam.</string>
+    <string name="btn_dapatkan_premium">Dapatkan Premium</string>
+
+    <string name="metrik_hari_ini">Metrik Hari Ini</string>
+    <string name="riwayat_makanan">Riwayat Makanan</string>
 </resources>

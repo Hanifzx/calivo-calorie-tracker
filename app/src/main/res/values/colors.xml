@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Base Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- LIGHT MODE TOKENS -->
+    <color name="background">#F9FAFB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#E5E7EB</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#374151</color>
+    <color name="brand_primary">#84CC16</color>
+    <color name="on_brand_primary">#121F00</color>
+    <color name="text_on_premium_button">#111827</color>
+
+    <!-- Macro Colors -->
+    <color name="protein_color">#0098E3</color>
+    <color name="karbo_color">#A855F7</color>
+    <color name="fat_color">#EAB308</color>
+    
+    <!-- Error -->
+    <color name="error">#B3261E</color>
+    <color name="text_macro_value">#111827</color>
 </resources>
